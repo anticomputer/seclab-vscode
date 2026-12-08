@@ -425,6 +425,10 @@ node test/containment/rpc-trace.ts check ~/.seclab-test/rt
 ./seclab lint fixtures          # fixture-safety lint (docker, no network); also: test/safety/fixture-lint.sh PATH...
 build/apply-patches.sh --check  # patch queue == patches/series (no unlisted patch can ship)
 ./seclab lint source            # shipped sources: reviewed env/spawn sites only (build/source-allowlist.txt), no dynamic loading
+./seclab lint names             # every tracked script: no name that would throw a ReferenceError (upstream's pinned TypeScript from the builder volume; CI runs it in patch-build)
+# Agentic probe runner on main's release (gated, agents enabled only on this launch): prepare prints the background launch line.
+SECLAB_TAB_IMAGE=seclab-tab:b-NAME node test/agentic/runner/runner.ts prepare ~/.seclab-test/ar --build g --app release --driver sbx
+node test/agentic/runner/runner.ts check ~/.seclab-test/ar   # the verdict, then the teardown gate (on any exit)
 ./seclab docs write             # regenerate ADR/EDR/review indexes and the findings register view from the records
 ./seclab docs check --run-commands --paired   # docs gate (records, links, ARCHITECTURE, findings register, ci: run blocks, paired docs); --online adds lychee
 ./seclab findings check         # findings register only: every review finding registered, fixed ones tested, no new open high
