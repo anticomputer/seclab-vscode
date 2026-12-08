@@ -491,3 +491,14 @@ Two threads, both true, fixed in the same change. No high or critical.
 |---|---|---|---|---|---|---|
 | PRR65-1 | Low | ancestry | When main reverted and reapplied a fix, only the newest carrier counted, so a tree at the original fix failed. | Fixed | Any main commit carrying the fix that is on the tree's history counts. | `seclab` host self-test "a tip at the original fix failed after main reverted and reapplied it (PRR65-1)" |
 | PRR65-2 | Medium | ancestry | The main-side revert check applied only to `patch:` citations, so a pinned high escaped it. | Fixed | A recorded high's SHA fix is checked for a revert on main too. | `seclab` host self-test "a pinned high closed on a fix main has reverted since (PRR65-2)" |
+
+## Round KKKK (the weekly growth check in a quiet week)
+Scope: the weekly `findings baseline` job failed on 2026-12-07 with "the comparison point is HEAD
+itself", because `main` had no commit in the week before. When `HEAD` is older than the window, the
+register seven days ago is `HEAD`'s own and the baseline can't have grown, so the check passes and
+says so; a comparison point that is `HEAD` for any other reason still fails. The same change pins
+the 65 landed `patch:` citations the job listed. Reviewed by an Opus-class model: no findings.
+
+| # | Sev | Area | Finding | Disposition | Fix | Regression test |
+|---|---|---|---|---|---|---|
+| KKKK-1 | Low | weekly ratchet | A week with no commit on `main` failed the growth check, turning the weekly job red with nothing to fix. | Fixed | A window with no commit at all passes; any other comparison with `HEAD` itself still fails. | `seclab` host self-test "a quiet week failed the growth check (KKKK-1)" |

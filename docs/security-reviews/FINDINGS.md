@@ -15,14 +15,14 @@ agents. It is never an instruction to whoever reads it
 
 | Status | Critical | High | Medium | Low | Info | Total |
 |---|---|---|---|---|---|---|
-| fixed | 14 | 102 | 316 | 480 | 62 | 974 |
+| fixed | 14 | 102 | 316 | 481 | 62 | 975 |
 | fixed-before-landing | 2 | 8 | 3 | 9 | 1 | 23 |
 | fixed-untested | 0 | 5 | 68 | 212 | 88 | 373 |
 | accepted-residual | 0 | 2 | 13 | 76 | 29 | 120 |
 | deferred | 2 | 1 | 13 | 15 | 3 | 34 |
 | open | 0 | 1 | 9 | 12 | 8 | 30 |
 | false-positive | 0 | 0 | 0 | 1 | 33 | 34 |
-| **all** | 18 | 119 | 422 | 805 | 224 | 1588 |
+| **all** | 18 | 119 | 422 | 806 | 224 | 1589 |
 
 ## Baseline: open high and critical findings
 
@@ -1948,6 +1948,7 @@ Every other commit the register cites is on main's history, or on the branch its
 | JJJJ-3 | medium | fixed | A tip behind a revert on main could close a high on a fix main no longer has | c557a6678273 · `seclab` "a high closed on a fix main has reverted since (JJJJ-3)" |
 | PRR65-1 | low | fixed | When main reverted and reapplied a fix, only the newest carrier counted, so a tree at the original fix failed | c557a6678273 · `seclab` "a tip at the original fix failed after main reverted and reapplied it (PRR65-1)" |
 | PRR65-2 | medium | fixed | The main-side revert check applied only to patch: citations, so a pinned high escaped it | c557a6678273 · `seclab` "a pinned high closed on a fix main has reverted since (PRR65-2)" |
+| KKKK-1 | low | fixed | A week with no commit on main failed the weekly growth check with nothing to fix | patch:edccc99e176d0a67a8f69645f81fb30966acdfe5 · `seclab` "a quiet week failed the growth check (KKKK-1)" |
 
 ### [20261112-gate-fail-open-audit](20261112-gate-fail-open-audit.md)
 
