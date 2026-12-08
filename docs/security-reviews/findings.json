@@ -23392,6 +23392,106 @@
 				"file": "docs/security-reviews/20261120-bump-images-supersede-59.md",
 				"quote": "None found in the diff, the Docker Hub records"
 			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-1",
+			"severity": "medium",
+			"summary": "runner.ts check referenced a renamed variable after printing its verdict and before calling the teardown gate, so every check threw and left the run editor, tab and beacon behind",
+			"component": "agentic probe runner",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"test": {
+				"file": "test/containment/teardown.test.ts",
+				"name": "agentic runner: a check that throws still tears the run down"
+			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-2",
+			"severity": "medium",
+			"summary": "Nothing checked this repository own scripts for names that resolve to nothing, so such a name surfaced only when its line ran, and a local-only harness carried one for four weeks",
+			"component": "repository scripts",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "shorthand.ts"
+			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-3",
+			"severity": "low",
+			"summary": "clean-host --self-test pushed to bad before declaring it, so a keepsTagsLive mismatch threw a ReferenceError instead of being reported",
+			"component": "clean-host self-test",
+			"owner": "agentic",
+			"status": "fixed-untested",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"gap": "Found by build/check-names.ts, which now runs on every patch-build and would fail on its return; no test exercises the mismatch branch itself."
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-4",
+			"severity": "low",
+			"summary": "The name check missed ReferenceError shapes TypeScript reports under other codes, and a suppression directive could hide one",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "param-tdz.ts"
+			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-5",
+			"severity": "low",
+			"summary": "A listing with no scripts in it checked nothing and passed",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed-untested",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"gap": "Shown by running the check on a listing of one non-script file, which now fails; no committed test runs it."
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-6",
+			"severity": "low",
+			"summary": "The agentic-runner regression case profile was too long for a macOS socket path, so on macOS it failed at profile validation instead of exercising teardown",
+			"component": "teardown regression test",
+			"owner": "agentic",
+			"status": "fixed-untested",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"gap": "A test fix; ci-linux runs the case on Linux, where the path limit does not apply."
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-7",
+			"severity": "low",
+			"summary": "A teardown that threw was neither memoised nor counted as unclean",
+			"component": "agentic probe runner",
+			"owner": "agentic",
+			"status": "fixed-untested",
+			"commit": "patch:465511647db49fd4dcb68f6b0beef01a666b9d05",
+			"gap": "No test makes the shared teardown gate throw."
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "LNR-8",
+			"severity": "info",
+			"summary": "The name check covers TypeScript and JavaScript only; the local-only Python harnesses have no equivalent",
+			"component": "repository scripts",
+			"owner": "agentic",
+			"status": "deferred",
+			"followUp": "A Python checker would be a new dependency, which the project owner approves; deferred by the coordinator (2026-12-08).",
+			"ref": {
+				"file": "docs/security-reviews/20261208-agentic-runner-refresh.md",
+				"quote": "A Python equivalent needs a new pinned checker"
+			}
 		}
 	]
 }

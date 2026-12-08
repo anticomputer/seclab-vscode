@@ -15,14 +15,14 @@ agents. It is never an instruction to whoever reads it
 
 | Status | Critical | High | Medium | Low | Info | Total |
 |---|---|---|---|---|---|---|
-| fixed | 14 | 102 | 316 | 481 | 62 | 975 |
+| fixed | 14 | 102 | 318 | 482 | 62 | 978 |
 | fixed-before-landing | 2 | 8 | 3 | 9 | 1 | 23 |
-| fixed-untested | 0 | 5 | 68 | 212 | 88 | 373 |
+| fixed-untested | 0 | 5 | 68 | 216 | 88 | 377 |
 | accepted-residual | 0 | 2 | 13 | 76 | 29 | 120 |
-| deferred | 2 | 1 | 13 | 15 | 3 | 34 |
+| deferred | 2 | 1 | 13 | 15 | 4 | 35 |
 | open | 0 | 1 | 9 | 12 | 8 | 30 |
 | false-positive | 0 | 0 | 0 | 1 | 33 | 34 |
-| **all** | 18 | 119 | 422 | 806 | 224 | 1589 |
+| **all** | 18 | 119 | 424 | 811 | 225 | 1597 |
 
 ## Baseline: open high and critical findings
 
@@ -110,6 +110,10 @@ Patch 0015 (the agent-host gate), the agentic spikes and test variants, the secu
 | [20261106-agentic-browser-variant](20261106-agentic-browser-variant.md) **BV-L1** | low | accepted-residual | agentic-browser hook faithfulness envelope | The hook omits the tool's URL handling and \`storageAffinity\`, so it measures the browser tool only in a seclab+ tab window, unrestricted, against a non-localhost target | accepted by an agent: Recorded rather than fixed: the divergences push toward the host network (a false "not contained"), and the envelope is stated in the hook's comment and the variant description so a run outside that shape is not read as a measurement of the tool. |
 | [20261106-agentic-real-tab-spike](20261106-agentic-real-tab-spike.md) **4** | low | deferred | agentic kill switch (plan), RPC filter dependency | \`seclab.agents.enabled\` at APPLICATION blocks the remote-user layer, but an extension can also write user settings via \`$updateConfigurationOption\`, which only the RPC filter denies | follow-up: A23 in increment 1 of docs/plans/agentic-implementation.md (agentic session), which must cover both settings paths; it depends on the RPC filter denying \`$updateConfigurationOption\` (rpc session). |
 | [20261106-agentic-real-tab-spike](20261106-agentic-real-tab-spike.md) **5** | low | accepted-residual | agentic design plan (layering) | Folding the second layers into the gate conflated probe evidence with defence in depth; content filtering and credential issuance in one component share one failure | accepted by an agent: Accepted with a plan change: the fault-injection build F shows the inner layers, the reverse-request refusal stays as 0016, and credential issuance moves to a separate module (0020) that issues only after \`ahp-gate.verified\`. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-3** | low | fixed-untested | clean-host self-test | clean-host --self-test pushed to bad before declaring it, so a keepsTagsLive mismatch threw a ReferenceError instead of being reported | Found by build/check-names.ts, which now runs on every patch-build and would fail on its return; no test exercises the mismatch branch itself. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-5** | low | fixed-untested | name check | A listing with no scripts in it checked nothing and passed | Shown by running the check on a listing of one non-script file, which now fails; no committed test runs it. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-6** | low | fixed-untested | teardown regression test | The agentic-runner regression case profile was too long for a macOS socket path, so on macOS it failed at profile validation instead of exercising teardown | A test fix; ci-linux runs the case on Linux, where the path limit does not apply. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-7** | low | fixed-untested | agentic probe runner | A teardown that threw was neither memoised nor counted as unclean | No test makes the shared teardown gate throw. |
 | [20261105-agents-in-tab-spike](20261105-agents-in-tab-spike.md) **6** | info | accepted-residual | fixture-safety lint opt-outs | Lint opt-outs in the spike harness (per-line pragmas plus allowlist entries) were accepted as justified | accepted by an agent: The reviewer judged each opt-out justified: per-line pragmas plus reviewed allowlist entries, with \`./seclab lint fixtures\` still covering the rest. |
 | [20261105-secure-agentic-experiences-design](20261105-secure-agentic-experiences-design.md) **17** | info | deferred | credential rewrite (patch 0020), openExternal rules | Provider-table keys need canonicalising and openExternal should be restricted to https public hosts | follow-up: increment 5 / patch 0020 (agentic), plan §4.2 step 1 and §5.2; fuzz with A1 and B1 |
 | [20261105-secure-agentic-experiences-design](20261105-secure-agentic-experiences-design.md) **DR-FACTS** | info | fixed-untested | design records (plan, research, ADR) | Nine factual errors in the plan, research and ADR (tool-set bound, host MCP configs, unregistered settings, channel list, debugEnv, null service, patch estimate, dangling links, an unverified citation) | documentation corrections; no check enforces that the plan and research stay consistent with upstream |
@@ -122,6 +126,7 @@ Patch 0015 (the agent-host gate), the agentic spikes and test variants, the secu
 | [20261106-agentic-browser-variant](20261106-agentic-browser-variant.md) **BV-2** | info | fixed-untested | agentic-browser test build variant (browserView-hook.patch) | The hook duplicated an import of a module the file already imports | Removed by inlining \`getAgentBrowserViewCreationDefaults\`; only a dispatched variant build compiles the hooked tree, so nothing in CI on this branch would catch a reintroduced duplicate import. |
 | [20261106-agentic-browser-variant](20261106-agentic-browser-variant.md) **BV-6** | info | fixed-untested | test/builds/variants.json | The variant's \`review\` field named a record that did not cover the variant | \`variants.json\` now points at this record, but no check validates that a variant's \`review\` field names a record that actually reviews it (build/test-variant.sh does not read the field). |
 | [20261106-agentic-real-tab-spike](20261106-agentic-real-tab-spike.md) **9** | info | fixed-untested | record accuracy (EDR real-tab spike) | The EDR's run ID did not match the committed measurement | A documentation correction; \`./seclab docs check\` validates links and records but does not check that a cited run ID matches the committed measurement file. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-8** | info | deferred | repository scripts | The name check covers TypeScript and JavaScript only; the local-only Python harnesses have no equivalent | follow-up: A Python checker would be a new dependency, which the project owner approves; deferred by the coordinator (2026-12-08). |
 
 ### Document sync leak
 
@@ -2798,6 +2803,19 @@ Every other commit the register cites is on main's history, or on the branch its
 | PR78-4 | low | fixed-before-landing | A function, as a field or as what toJSON returns, was sent as it was, and a toJSON of its own ran in the serialiser after the cleaning. | bad003fcf0d0 · `test/containment/tab-errors.test.ts` "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)" · failed on 95193a0c12b0 |
 | PR78-5 | low | fixed-before-landing | A rejected buffer was copied with its own slice, which takes the input's species, so a subclass could add a stack to the copy. | 7157c16d0ee1 · `test/containment/tab-errors.test.ts` "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)" · failed on bad003fcf0d0 |
 | PR78-6 | low | fixed-before-landing | A rejected array was copied with its own map, which an array can override and whose species a subclass chooses, so either could put a stack back. | 7157c16d0ee1 · `test/containment/tab-errors.test.ts` "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)" · failed on bad003fcf0d0 |
+
+### [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md)
+
+| Finding | Sev | Status | Summary | Evidence |
+|---|---|---|---|---|
+| LNR-1 | medium | fixed | runner.ts check referenced a renamed variable after printing its verdict and before calling the teardown gate, so every check threw and left the run editor, tab and beacon behind | patch:465511647db49fd4dcb68f6b0beef01a666b9d05 · `test/containment/teardown.test.ts` "agentic runner: a check that throws still tears the run down" |
+| LNR-2 | medium | fixed | Nothing checked this repository own scripts for names that resolve to nothing, so such a name surfaced only when its line ran, and a local-only harness carried one for four weeks | patch:465511647db49fd4dcb68f6b0beef01a666b9d05 · `build/check-names.ts` "shorthand.ts" |
+| LNR-3 | low | fixed-untested | clean-host --self-test pushed to bad before declaring it, so a keepsTagsLive mismatch threw a ReferenceError instead of being reported | Found by build/check-names.ts, which now runs on every patch-build and would fail on its return; no test exercises the mismatch branch itself. |
+| LNR-4 | low | fixed | The name check missed ReferenceError shapes TypeScript reports under other codes, and a suppression directive could hide one | patch:465511647db49fd4dcb68f6b0beef01a666b9d05 · `build/check-names.ts` "param-tdz.ts" |
+| LNR-5 | low | fixed-untested | A listing with no scripts in it checked nothing and passed | Shown by running the check on a listing of one non-script file, which now fails; no committed test runs it. |
+| LNR-6 | low | fixed-untested | The agentic-runner regression case profile was too long for a macOS socket path, so on macOS it failed at profile validation instead of exercising teardown | A test fix; ci-linux runs the case on Linux, where the path limit does not apply. |
+| LNR-7 | low | fixed-untested | A teardown that threw was neither memoised nor counted as unclean | No test makes the shared teardown gate throw. |
+| LNR-8 | info | deferred | The name check covers TypeScript and JavaScript only; the local-only Python harnesses have no equivalent | follow-up: A Python checker would be a new dependency, which the project owner approves; deferred by the coordinator (2026-12-08). |
 
 ### Not from a review record (incidents, residuals recorded elsewhere)
 
