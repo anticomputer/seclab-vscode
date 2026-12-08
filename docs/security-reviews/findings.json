@@ -23517,6 +23517,20 @@
 			"status": "fixed-untested",
 			"commit": "patch:21c44bbcf1132ae45bcfc1351daa1a6438b6e4f7",
 			"gap": "Bounded as the harness tabExec is (review SQ-6); no test plants a FIFO in a tab."
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "PR89-3",
+			"severity": "info",
+			"summary": "The name check reported an undeclared name under a parenthesised typeof, which yields undefined and cannot throw",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:d98ed5f6f869d6c4110ec025fd452d5f60b56e22",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "clean-types.ts"
+			}
 		}
 	]
 }

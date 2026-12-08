@@ -82,6 +82,7 @@ tests pass, including the absent-gate control.
 |---|---|---|
 | PR89-1 | info | The name check reported names that are never evaluated (type positions, `implements` and interface `extends`, a bare `typeof`, JSDoc types), so the required gate would have rejected working code |
 | PR89-2 | low | The runner's in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall `check` before its teardown |
+| PR89-3 | info | The name check still reported an undeclared name under a parenthesised `typeof`, such as `typeof (x)`, which yields "undefined" and cannot throw |
 
 **Both fixed.** A resolution diagnostic on a name that is never evaluated is skipped; one the check
 cannot place still counts as code that runs. Clean self-test cases cover each case, and a class
@@ -89,3 +90,8 @@ cannot place still counts as code that runs. Clean self-test cases cover each ca
 the self-test, and with main's runner the check still fails on the renamed variable. The runner's
 in-tab exec is bounded and killed with SIGKILL, reading as no data, as the harness's own `tabExec`
 is. The G run was repeated with the final runner: 12 of 12, the same decisions, teardown clean.
+
+**PR89-3 fixed** (the review of the next push). Parentheses around a `typeof` operand are unwrapped
+before the check, so `typeof (x)` and `typeof ((x))` are skipped like a bare `typeof x`. The clean
+self-test covers both forms, and `typeof (x.y)`, which does run, stays reported. With the unwrap
+removed, the clean cases fail the self-test. Only the name check changed, so the G run stands.
