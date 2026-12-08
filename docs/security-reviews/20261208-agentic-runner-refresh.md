@@ -75,3 +75,17 @@ finding: a run cannot be judged against the other location with intact records, 
 requirements (gate activity, verified connections, the initialize positive control, denials,
 stripping, no host effect) are unchanged, so an ungated build still fails G. The pure verdict
 tests pass, including the absent-gate control.
+
+## Automated PR review on #89
+
+| id | Sev | finding |
+|---|---|---|
+| PR89-1 | info | The name check reported names that are never evaluated (type positions, `implements` and interface `extends`, a bare `typeof`, JSDoc types), so the required gate would have rejected working code |
+| PR89-2 | low | The runner's in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall `check` before its teardown |
+
+**Both fixed.** A resolution diagnostic on a name that is never evaluated is skipped; one the check
+cannot place still counts as code that runs. Clean self-test cases cover each case, and a class
+`extends` and `typeof x.y`, which do run, stay reported. With the filter off the clean cases fail
+the self-test, and with main's runner the check still fails on the renamed variable. The runner's
+in-tab exec is bounded and killed with SIGKILL, reading as no data, as the harness's own `tabExec`
+is. The G run was repeated with the final runner: 12 of 12, the same decisions, teardown clean.

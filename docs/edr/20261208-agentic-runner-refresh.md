@@ -75,3 +75,6 @@ The U attempt on the same release, the same day, judged 4 of 8: the window logge
 `ahp-gate.disabled:deny` and never connected, so the checks that expect an ungated build failed.
 That is the expected result on a gated release, recorded here because it is why the subject is
 now refreshed by G.
+
+The G run was repeated the same day with the runner as landed, after the automated review on the
+pull request bounded its in-tab exec: the same 12 of 12, the same decision counts, teardown clean.
