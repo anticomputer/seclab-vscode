@@ -94,8 +94,12 @@ function options(ts: Ts, tree: string): import('typescript').CompilerOptions {
 
 export interface NameProblem { readonly file: string; readonly line: number; readonly code: number; readonly message: string }
 
-/** The "cannot find name" codes, which TypeScript also raises for names that are never evaluated. */
-const RESOLUTION = new Set([2304, 2552, 2580, 2581, 2582, 2583, 2584, 2591, 2592, 2593, 2662, 2663]);
+/**
+ * The codes a name that is never evaluated can raise: "cannot find name", and a type or type-only
+ * import used as a value (a bare `typeof` of either yields "undefined"). Temporal-dead-zone codes are
+ * not here, because `typeof` of a binding in its dead zone throws.
+ */
+const RESOLUTION = new Set([2304, 2552, 2580, 2581, 2582, 2583, 2584, 2591, 2592, 2593, 2662, 2663, 2693, 1361]);
 
 /**
  * Whether the name a resolution diagnostic points at is never evaluated, so can't throw (PR review
@@ -124,8 +128,12 @@ export function notEvaluated(ts: Ts, sf: import('typescript').SourceFile, pos: n
 	}
 	const id = found as import('typescript').Identifier;
 	let operand: import('typescript').Node = id;
-	while (ts.isParenthesizedExpression(operand.parent)) {
-		operand = operand.parent; // `typeof (x)` is still a bare typeof (review on #89)
+	// `typeof (x)`, `typeof (x as T)`, `typeof x!`, `typeof (x satisfies T)` and `typeof <T>x` are
+	// still a bare typeof once types are stripped (review on #89).
+	const erased = (n: import('typescript').Node): boolean => ts.isParenthesizedExpression(n) || ts.isAsExpression(n)
+		|| ts.isNonNullExpression(n) || ts.isSatisfiesExpression(n) || ts.isTypeAssertionExpression(n);
+	while (erased(operand.parent) && (operand.parent as import('typescript').ParenthesizedExpression).expression === operand) {
+		operand = operand.parent;
 	}
 	if (ts.isTypeOfExpression(operand.parent) && operand.parent.expression === operand) {
 		return true;
@@ -208,11 +216,14 @@ export function selfTest(ts: Ts, tree: string): { problems: string[]; injected: 
 		// Never evaluated, so not reported (PR review on #89): type positions, `implements`, a
 		// bare `typeof`, and a JSDoc type.
 		{ name: 'clean-types.ts', source: 'type Alias = MissingType;\nlet v: AlsoMissing | undefined;\nclass C implements NotThere {}\ninterface I extends NotEither {}\nconsole.log(typeof missingGlobal, typeof (missingParen), typeof ((missingTwice)), v, new C(), {} as I as Alias);\n' },
+		{ name: 'clean-typeof-erased.ts', source: 'import type { Stats } from "node:fs";\ninterface Shape { n: number }\nconsole.log(typeof Shape, typeof Stats, typeof (missingAs as unknown), typeof missingBang!, typeof (missingBang2!), typeof (missingSat satisfies unknown), typeof (<unknown>missingCast));\n' },
 		{ name: 'clean-jsdoc.js', source: '/** @type {MissingDocType} */\nconst x = 1;\nconsole.log(x);\n' },
 		// ...but these are, because they run.
 		{ name: 'class-extends.ts', source: 'class D extends MissingBase {}\nnew D();\n', code: 2304 },
 		{ name: 'typeof-member.ts', source: 'console.log(typeof missingRoot.member);\n', code: 2304 },
 		{ name: 'typeof-paren-member.ts', source: 'console.log(typeof (missingRootP.member));\n', code: 2304 },
+		{ name: 'typeof-tdz.ts', source: 'console.log(typeof laterBound);\nlet laterBound = 1;\nconsole.log(laterBound);\n', code: 2448 },
+		{ name: 'type-only-value.ts', source: 'import type { Stats } from "node:fs";\nconsole.log(Stats);\n', code: 1361 },
 	];
 	const dir = path.join(repo, '.work', 'check-names-self-test');
 	const sources = new Map(SELF_TEST.map(t => [path.join(dir, t.name), t.source]));
