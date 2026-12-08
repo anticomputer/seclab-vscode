@@ -47,8 +47,8 @@
   },
   {
    "name": "docker",
-   "version": "29.9.3-cli",
-   "ref": "docker:29.9.3-cli@sha256:5a7af0dcb0e46c803efe9b45371dd21cb500e5b4453250394ac6f06d49b6e6f1",
+   "version": "29.10.0-cli",
+   "ref": "docker:29.10.0-cli@sha256:34507eb5069d8be82c95dd3b6987d4250fd5fee49b82e2509b7d7a7030740d6d",
    "source": "Docker Official Image (docker-library)",
    "usedBy": [
     "test harness image (docker CLI binary)"
@@ -122,21 +122,6 @@
    "tier": "hash-pinned"
   },
   {
-   "name": "certifi",
-   "version": "2026.10.23",
-   "source": "https://pypi.org/project/certifi/2026.10.23/",
-   "pin": "sha256 (pip --require-hashes)",
-   "usedBy": [
-    "attestation verifier (tool)"
-   ],
-   "tier": "attested",
-   "publisher": {
-    "kind": "GitHub",
-    "repository": "certifi/python-certifi",
-    "workflow": "release.yml"
-   }
-  },
-  {
    "name": "cffi",
    "version": "2.1.1",
    "source": "https://pypi.org/project/cffi/2.1.1/",
@@ -145,21 +130,6 @@
     "attestation verifier (tool)"
    ],
    "tier": "hash-pinned"
-  },
-  {
-   "name": "charset-normalizer",
-   "version": "3.5.2",
-   "source": "https://pypi.org/project/charset-normalizer/3.5.2/",
-   "pin": "sha256 (pip --require-hashes)",
-   "usedBy": [
-    "attestation verifier (tool)"
-   ],
-   "tier": "attested",
-   "publisher": {
-    "kind": "GitHub",
-    "repository": "jawah/charset_normalizer",
-    "workflow": "cd.yml"
-   }
   },
   {
    "name": "cryptography",
@@ -335,8 +305,8 @@
   },
   {
    "name": "packaging",
-   "version": "26.3",
-   "source": "https://pypi.org/project/packaging/26.3/",
+   "version": "26.4",
+   "source": "https://pypi.org/project/packaging/26.4/",
    "pin": "sha256 (pip --require-hashes)",
    "usedBy": [
     "broker unit tests",
@@ -455,8 +425,8 @@
   },
   {
    "name": "pypi-attestations",
-   "version": "0.0.31",
-   "source": "https://pypi.org/project/pypi-attestations/0.0.31/",
+   "version": "0.0.32",
+   "source": "https://pypi.org/project/pypi-attestations/0.0.32/",
    "pin": "sha256 (pip --require-hashes)",
    "usedBy": [
     "attestation verifier (tool)"
@@ -482,21 +452,6 @@
     "kind": "GitHub",
     "repository": "pytest-dev/pytest",
     "workflow": "deploy.yml"
-   }
-  },
-  {
-   "name": "requests",
-   "version": "2.34.2",
-   "source": "https://pypi.org/project/requests/2.34.2/",
-   "pin": "sha256 (pip --require-hashes)",
-   "usedBy": [
-    "attestation verifier (tool)"
-   ],
-   "tier": "attested",
-   "publisher": {
-    "kind": "GitHub",
-    "repository": "psf/requests",
-    "workflow": "publish.yml"
    }
   },
   {
@@ -561,8 +516,8 @@
   },
   {
    "name": "sigstore",
-   "version": "4.5.1",
-   "source": "https://pypi.org/project/sigstore/4.5.1/",
+   "version": "4.6.0",
+   "source": "https://pypi.org/project/sigstore/4.6.0/",
    "pin": "sha256 (pip --require-hashes)",
    "usedBy": [
     "attestation verifier (tool)"
