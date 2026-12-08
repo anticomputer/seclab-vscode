@@ -136,24 +136,26 @@ export function nameProblems(ts: Ts, tree: string, files: readonly string[], sou
 	return out;
 }
 
-/** The injected defects, each of which must be reported, and a clean file that must not be. */
-export const SELF_TEST: ReadonlyArray<{ name: string; source: string; code?: number }> = [
-	// The defect that went unnoticed: a renamed binding still named in an object shorthand.
-	{ name: 'shorthand.ts', source: 'const leaked = [1];\nconsole.log(JSON.stringify({ leakedCanaries }));\nconsole.log(leaked);\n', code: 18004 },
-	{ name: 'plain.ts', source: 'export const n = undefinedThing + 1;\n', code: 2304 },
-	{ name: 'typo.mjs', source: 'const value = 1;\nconsole.log(valeu);\n', code: 2552 },
-	{ name: 'tdz.ts', source: 'console.log(later);\nconst later = 1;\n', code: 2448 },
-	{ name: 'cjs.cjs', source: 'module.exports = missingHelper();\n', code: 2304 },
-	{ name: 'param-tdz.ts', source: 'function f(a = b, b = 1) { return a + b; }\nf();\n', code: 2373 },
-	{ name: 'type-as-value.ts', source: 'interface V { n: number }\nconsole.log(V);\n', code: 2693 },
-	{ name: 'this-before-super.ts', source: 'class A {}\nclass B extends A { n: number; constructor() { this.n = 1; super(); } }\nnew B();\n', code: 17009 },
-	// A suppression directive must not hide a name that would throw.
-	{ name: 'ignored.ts', source: '// @ts-ignore\nconsole.log(hiddenName);\n', code: 2304 },
-	{ name: 'nocheck.js', source: '// @ts-nocheck\nconsole.log(hiddenToo);\n', code: 2304 },
-	{ name: 'clean.ts', source: 'import * as fs from "node:fs";\nconst a = { fs, n: process.pid };\nconsole.log(a, document.title, structuredClone(a));\n' },
-];
-
-export function selfTest(ts: Ts, tree: string): string[] {
+/**
+ * Injects each defect, every one of which must be reported, and a clean file that must not be. The
+ * cases live inside this function, so the findings register can cite one as a regression test.
+ */
+export function selfTest(ts: Ts, tree: string): { problems: string[]; injected: number } {
+	const SELF_TEST: ReadonlyArray<{ name: string; source: string; code?: number }> = [
+		// The defect that went unnoticed: a renamed binding still named in an object shorthand.
+		{ name: 'shorthand.ts', source: 'const leaked = [1];\nconsole.log(JSON.stringify({ leakedCanaries }));\nconsole.log(leaked);\n', code: 18004 },
+		{ name: 'plain.ts', source: 'export const n = undefinedThing + 1;\n', code: 2304 },
+		{ name: 'typo.mjs', source: 'const value = 1;\nconsole.log(valeu);\n', code: 2552 },
+		{ name: 'tdz.ts', source: 'console.log(later);\nconst later = 1;\n', code: 2448 },
+		{ name: 'cjs.cjs', source: 'module.exports = missingHelper();\n', code: 2304 },
+		{ name: 'param-tdz.ts', source: 'function f(a = b, b = 1) { return a + b; }\nf();\n', code: 2373 },
+		{ name: 'type-as-value.ts', source: 'interface V { n: number }\nconsole.log(V);\n', code: 2693 },
+		{ name: 'this-before-super.ts', source: 'class A {}\nclass B extends A { n: number; constructor() { this.n = 1; super(); } }\nnew B();\n', code: 17009 },
+		// A suppression directive must not hide a name that would throw.
+		{ name: 'ignored.ts', source: '// @ts-ignore\nconsole.log(hiddenName);\n', code: 2304 },
+		{ name: 'nocheck.js', source: '// @ts-nocheck\nconsole.log(hiddenToo);\n', code: 2304 },
+		{ name: 'clean.ts', source: 'import * as fs from "node:fs";\nconst a = { fs, n: process.pid };\nconsole.log(a, document.title, structuredClone(a));\n' },
+	];
 	const dir = path.join(repo, '.work', 'check-names-self-test');
 	const sources = new Map(SELF_TEST.map(t => [path.join(dir, t.name), t.source]));
 	const got = nameProblems(ts, tree, [...sources.keys()], sources);
@@ -166,7 +168,7 @@ export function selfTest(ts: Ts, tree: string): string[] {
 			problems.push(`self-test: ${t.name} was not reported as ${t.code} (${REFERENCE_ERRORS.get(t.code)}); got ${mine.map(p => p.code).join(', ') || 'nothing'}`);
 		}
 	}
-	return problems;
+	return { problems, injected: SELF_TEST.filter(t => t.code !== undefined).length };
 }
 
 /** Every tracked script in this repository: from `git ls-files`, or from `listFile` (NUL-separated, as `git ls-files -z` writes it; `-` for stdin) where git can't see the repository, as in a container over a linked worktree. */
@@ -195,12 +197,12 @@ if (import.meta.main) {
 	}
 	const ts = loadTs(path.resolve(tree));
 	const self = selfTest(ts, path.resolve(tree));
-	if (self.length) {
-		console.error(self.join('\n'));
+	if (self.problems.length) {
+		console.error(self.problems.join('\n'));
 		console.error('check-names: the self-test failed, so a clean result below would not be evidence');
 		process.exit(1);
 	}
-	console.log(`check-names self-test: ok (${SELF_TEST.length - 1} injected defects reported, the clean file not)`);
+	console.log(`check-names self-test: ok (${self.injected} injected defects reported, the clean file not)`);
 	const files = trackedScripts(listFile);
 	const problems = nameProblems(ts, path.resolve(tree), files);
 	for (const p of problems) {
