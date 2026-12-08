@@ -576,7 +576,7 @@ findings_emit() {
 	cat "$1" 2>/dev/null || true
 }
 # The weekly ratchet: the baseline isn't larger than the register's own last change over DAYS days
-# old (default 7), else its first commit. No pipe into head anywhere (exit 141 under pipefail).
+# old (default 7), else its first commit. A window with no commit at all passes (KKKK-1). No pipe into head anywhere (exit 141 under pipefail).
 findings_growth() { # [DAYS]
 	local days="${1:-7}" reg=docs/security-reviews/findings.json old now was out="$ROOT/.work/findings-growth.txt"
 	[[ "$days" =~ ^[1-9][0-9]{0,5}$ ]] || { echo "findings growth: DAYS must be a positive number" >&2; return 2; }
@@ -584,12 +584,23 @@ findings_growth() { # [DAYS]
 	old="$(git -C "$ROOT" rev-list -1 --before="$days days ago" HEAD -- "$reg")"
 	[[ -n "$old" ]] || old="$(git -C "$ROOT" rev-list HEAD -- "$reg" | tail -n 1)"
 	[[ "$old" =~ ^[0-9a-f]{40}$ ]] && git -C "$ROOT" cat-file -e "$old:$reg" 2>/dev/null || { echo "findings growth: no register in this history to compare with" >&2; return 2; }
-	[[ "$old" != "$(git -C "$ROOT" rev-parse HEAD)" ]] || { echo "findings growth: the comparison point is HEAD itself" >&2; return 2; }
+	# A quiet window: no commit at all in the last DAYS days, so HEAD's register is the one DAYS days
+	# ago and the baseline can't have grown (KKKK-1). Anything else that lands on HEAD (the register's
+	# first commit, inside the window) still has nothing to compare with, and fails.
+	local quiet=0
+	if [[ "$old" == "$(git -C "$ROOT" rev-parse HEAD)" ]]; then
+		[[ "$(git -C "$ROOT" rev-list -1 --before="$days days ago" HEAD)" == "$old" ]] || { echo "findings growth: the comparison point is HEAD itself" >&2; return 2; }
+		quiet=1
+	fi
 	# Both registers reach the counter on stdin, never as a file through the bind mount (BBBB-2).
 	now="$(docker run -i --rm --network none -v "$ROOT:/repo:ro" -w /repo "$(node_image)" node build/docs/findings.ts count < "$ROOT/$reg")" || return 2
 	was="$(git -C "$ROOT" show "$old:$reg" | docker run -i --rm --network none -v "$ROOT:/repo:ro" -w /repo "$(node_image)" node build/docs/findings.ts count)" || return 2
 	[[ "$now" =~ ^[0-9]+$ && "$was" =~ ^[0-9]+$ ]] || { echo "findings growth: unreadable baseline counts" >&2; return 2; }
-	printf 'baseline: %s now, %s at %s\n' "$now" "$was" "${old:0:12}" > "$out"
+	if [[ $quiet = 1 ]]; then
+		printf 'baseline: %s now, unchanged: no commit in the last %s days (newest %s)\n' "$now" "$days" "${old:0:12}" > "$out"
+	else
+		printf 'baseline: %s now, %s at %s\n' "$now" "$was" "${old:0:12}" > "$out"
+	fi
 	findings_emit "$out" || return 2
 	[[ "$now" -le "$was" ]] || { echo "findings growth: the baseline grew ($was -> $now)" >&2; return 1; }
 }
@@ -1270,6 +1281,23 @@ findings_host_self_test() {
 	if FINDINGS_RETRY_PAUSE=0 findings_retry_once sh -c 'echo x >> "$1"; false' _ "$rcnt"; then echo "findings host self-test: a step that always fails passed (JJJJ-2)" >&2; exit 1; fi
 	[[ "$(wc -l < "$rcnt" | tr -d ' ')" == 2 ]] || { echo "findings host self-test: a failing step ran other than twice (JJJJ-2)" >&2; exit 1; }
 	rm -f "$rcnt"
+	# KKKK-1: a repo whose newest commit is older than the window passes the growth check (the baseline
+	# can't have grown); one whose only register commit is inside the window still fails closed.
+	local gq="$ROOT/.work/findings-growth-selftest" gout grc
+	findings_growth_repo() { # DATE: a scratch repo whose one commit, at DATE, adds a register
+		rm -rf "$gq"; mkdir -p "$gq/build/docs" "$gq/docs/security-reviews"
+		cp "$ROOT/build/docs/findings.ts" "$gq/build/docs/findings.ts"
+		printf '{"baseline": ["a#1"], "findings": []}\n' > "$gq/docs/security-reviews/findings.json"
+		git -C "$gq" init -q && git -C "$gq" add -A && GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git -C "$gq" commit -qm s
+		sleep 2
+	}
+	findings_growth_repo "$(date -u -r $(( $(date +%s) - 30 * 86400 )) +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)" || { echo "findings host self-test: can't make the growth scratch repo" >&2; exit 1; }
+	grc=0; gout="$(ROOT="$gq"; findings_growth 7 2>&1)" || grc=$?
+	[[ $grc -eq 0 && "$gout" == *"unchanged: no commit in the last 7 days"* ]] || { echo "findings host self-test: a quiet week failed the growth check (KKKK-1): rc $grc" >&2; exit 1; }
+	findings_growth_repo "$(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 1
+	grc=0; (ROOT="$gq"; findings_growth 7) >/dev/null 2>&1 || grc=$?
+	[[ $grc -eq 2 ]] || { echo "findings host self-test: a register with nothing to compare with didn't fail closed (KKKK-1): rc $grc" >&2; exit 1; }
+	rm -rf "$gq"
 	# GGGG-10: a conflict marker of any size is seen.
 	local mk="$ROOT/.work/findings-markers-selftest.md"
 	printf 'a\n<<<<<<<< ours\nb\n' > "$mk"; findings_has_markers "$mk" || { echo "findings host self-test: an 8-character conflict marker wasn't seen (GGGG-10)" >&2; exit 1; }
