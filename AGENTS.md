@@ -509,6 +509,9 @@ Electron with `ELECTRON_RUN_AS_NODE=1`); nothing is installed.
   5. Containment + canary suites (sbx and oci).
   6. Security review.
   7. Write an EDR.
+  8. For 1.146: decide first whether the ordinary-session RPC trace gets an `unfiltered` test
+     variant or is retired for the static drift check
+     ([EDR](docs/edr/20261106-ordinary-session-rpc-trace.md), addendum of 2026-12-08).
 
 ## 5. Process
 - **ADR or EDR?** An ADR records the shape of the system (boundaries,

@@ -96,3 +96,20 @@ lands in its own place, and records what it contains.
   from `.work/out`, which a variant never writes to.
 - The hook adds a 2 s poll to the test REH only.
 - `patches/README.md` should point at this record (the RPC session is correcting its claims).
+
+## Addendum (2026-12-08): liveness re-run of the `rogue-reh` hook
+The weekly liveness refresh found this hook's record more than 30 days old.
+- **`hook:containment/rogue-reh`:** applied by the containment build of main `935a32ff` (run
+  48120945946) and armed by `test/builds/rogue-reh-arming.ts` in a real OCI tab of its REH,
+  2026-12-08: seven of seven checks, teardown clean.
+
+The re-run, from main `935a32ff`:
+- build-macos dispatched on main with `test_variant=containment` (run 48120945946): its
+  `reh (test variant)` job built the REH with the hook, and the build was attested;
+- `./seclab fetch macos-containment 48120945946` verified it, and
+  `./seclab image oci --test-variant containment` built `seclab-tab-oci:test-containment`;
+- `test/builds/rogue-reh-arming.ts`, in a real OCI tab of that image: `require-hooks` found the
+  hook, and all seven checks passed. No targets, an expired run and a malformed nonce leave it
+  disarmed, before and at server start; a well-formed, unexpired run loads the payload once.
+  The teardown gate was clean.
+
