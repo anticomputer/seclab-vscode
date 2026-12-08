@@ -16737,6 +16737,21 @@
 			}
 		},
 		{
+			"record": "20261110-security-findings-register.md",
+			"anchor": "KKKK-1",
+			"round": "Round KKKK",
+			"severity": "low",
+			"summary": "A week with no commit on main failed the weekly growth check with nothing to fix",
+			"component": "findings register: weekly ratchet",
+			"owner": "register",
+			"status": "fixed",
+			"commit": "patch:edccc99e176d0a67a8f69645f81fb30966acdfe5",
+			"test": {
+				"file": "seclab",
+				"name": "a quiet week failed the growth check (KKKK-1)"
+			}
+		},
+		{
 			"record": "20261116-editor-tab-provenance.md",
 			"round": "Copilot review (PR #24, third pass)",
 			"owner": "docsync",
