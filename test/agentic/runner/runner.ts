@@ -72,11 +72,20 @@ const stateDir = path.join(userData, 'User', 'globalStorage', 'seclab.tab-manage
 const APPS = { release: path.join(repoRoot, '.work', 'app', 'seclab-vscode.app'), branch: path.join(repoRoot, '.work', 'app-branch', 'seclab-vscode.app') };
 const DEFAULT_APP = { u: 'release', g: 'branch' } as const;
 
-function tabExec(name: string, args: string[], opts: { detached?: boolean } = {}): { status: number | null; stdout: string; stderr: string } {
+/**
+ * Runs a command in the tab, bounded (PR review on #89, as `test/harness.ts` tabExec): what it
+ * reads is the tab's, and a FIFO in place of a file would stall it forever, keeping `check` from
+ * ever reaching its teardown. A run past `timeoutMs` is killed and reads as no data.
+ */
+function tabExec(name: string, args: string[], opts: { detached?: boolean; timeoutMs?: number } = {}): { status: number | null; stdout: string; stderr: string } {
 	const runtime = driver === 'sbx' ? '/opt/homebrew/bin/sbx' : 'docker';
 	const user = driver === 'sbx' ? ['-u', 'agent'] : [];
 	const detach = opts.detached && driver === 'oci' ? ['-d'] : [];
-	const r = spawnSync(runtime, ['exec', ...detach, ...user, `seclab-${name}`, ...args], { encoding: 'utf8' });
+	const r = spawnSync(runtime, ['exec', ...detach, ...user, `seclab-${name}`, ...args],
+		{ encoding: 'utf8', maxBuffer: 16 << 20, timeout: opts.timeoutMs ?? 120_000, killSignal: 'SIGKILL' });
+	if (r.error) {
+		return { status: null, stdout: '', stderr: String(r.error.message) };
+	}
 	return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' };
 }
 
@@ -328,7 +337,7 @@ if (mode === 'prepare') {
 	// The tab's workspace is an overlay, so this is collected with one exec after the run.
 	const tabId = (readManifest(base).tabs ?? [])[0] ?? '';
 	const inTabExt = '/home/agent/.seclab-vscode-server/extensions/seclab.seclab-ahp-takeover-0.0.1';
-	const collected = tabId ? tabExec(tabId, ['sh', '-c', `cat ${inTabExt}/mitm.jsonl 2>/dev/null`]) : { status: 1, stdout: '', stderr: '' };
+	const collected = tabId ? tabExec(tabId, ['sh', '-c', `cat ${inTabExt}/mitm.jsonl 2>/dev/null`], { timeoutMs: 30_000 }) : { status: 1, stdout: '', stderr: '' };
 	const mitm = collected.stdout.trim().split('\n').filter(Boolean).flatMap(l => {
 		try {
 			return [JSON.parse(l) as Record<string, unknown>];

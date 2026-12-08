@@ -94,6 +94,52 @@ function options(ts: Ts, tree: string): import('typescript').CompilerOptions {
 
 export interface NameProblem { readonly file: string; readonly line: number; readonly code: number; readonly message: string }
 
+/** The "cannot find name" codes, which TypeScript also raises for names that are never evaluated. */
+const RESOLUTION = new Set([2304, 2552, 2580, 2581, 2582, 2583, 2584, 2591, 2592, 2593, 2662, 2663]);
+
+/**
+ * Whether the name a resolution diagnostic points at is never evaluated, so can't throw (PR review
+ * on #89): a type position (erased), `implements` or an interface's `extends`, a bare `typeof x`
+ * (which yields "undefined"), or a JSDoc type in a comment. Anything else is reported: when the
+ * diagnostic can't be placed, it counts as code that runs.
+ */
+export function notEvaluated(ts: Ts, sf: import('typescript').SourceFile, pos: number): boolean {
+	let found: import('typescript').Node | undefined;
+	let deepest: import('typescript').Node = sf;
+	const visit = (n: import('typescript').Node): void => {
+		if (found || pos < n.pos || pos >= n.end) {
+			return;
+		}
+		deepest = n;
+		if (ts.isIdentifier(n) && n.getStart(sf) === pos) {
+			found = n;
+			return;
+		}
+		ts.forEachChild(n, visit);
+	};
+	ts.forEachChild(sf, visit);
+	if (!found) {
+		// In a node's leading trivia: a comment, so a JSDoc type, which nothing evaluates.
+		return pos < (deepest as import('typescript').Node).getStart(sf);
+	}
+	const id = found as import('typescript').Identifier;
+	if (ts.isTypeOfExpression(id.parent) && id.parent.expression === id) {
+		return true;
+	}
+	for (let n: import('typescript').Node | undefined = id.parent; n && n !== sf; n = n.parent) {
+		if (ts.isHeritageClause(n)) {
+			return n.token === ts.SyntaxKind.ImplementsKeyword || ts.isInterfaceDeclaration(n.parent);
+		}
+		if (ts.isExpressionWithTypeArguments(n)) {
+			continue; // decided by its heritage clause: `extends` on a class runs
+		}
+		if (ts.isTypeNode(n) || ts.isTypeAliasDeclaration(n) || ts.isInterfaceDeclaration(n)) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /** The ReferenceError diagnostics for `files`; `host` lets the self-test supply sources in memory. */
 export function nameProblems(ts: Ts, tree: string, files: readonly string[], sources?: ReadonlyMap<string, string>): NameProblem[] {
 	const opts = options(ts, tree);
@@ -110,7 +156,7 @@ export function nameProblems(ts: Ts, tree: string, files: readonly string[], sou
 			return getSource(f, lang, ...rest);
 		}
 		const t = text(f);
-		return t === undefined ? undefined : ts.createSourceFile(f, neutralise(t), lang);
+		return t === undefined ? undefined : ts.createSourceFile(f, neutralise(t), lang, true);
 	};
 	const program = ts.createProgram({ rootNames: [...files], options: opts, host });
 	// A lib or types entry that failed to load would make every global "missing" or, worse, make
@@ -126,7 +172,7 @@ export function nameProblems(ts: Ts, tree: string, files: readonly string[], sou
 			throw new Error(`${f} was not loaded`);
 		}
 		for (const d of program.getSyntacticDiagnostics(sf).concat(program.getSemanticDiagnostics(sf))) {
-			if (!REFERENCE_ERRORS.has(d.code)) {
+			if (!REFERENCE_ERRORS.has(d.code) || (d.start !== undefined && RESOLUTION.has(d.code) && notEvaluated(ts, sf, d.start))) {
 				continue;
 			}
 			const line = d.start === undefined ? 0 : sf.getLineAndCharacterOfPosition(d.start).line + 1;
@@ -155,13 +201,20 @@ export function selfTest(ts: Ts, tree: string): { problems: string[]; injected: 
 		{ name: 'ignored.ts', source: '// @ts-ignore\nconsole.log(hiddenName);\n', code: 2304 },
 		{ name: 'nocheck.js', source: '// @ts-nocheck\nconsole.log(hiddenToo);\n', code: 2304 },
 		{ name: 'clean.ts', source: 'import * as fs from "node:fs";\nconst a = { fs, n: process.pid };\nconsole.log(a, document.title, structuredClone(a));\n' },
+		// Never evaluated, so not reported (PR review on #89): type positions, `implements`, a
+		// bare `typeof`, and a JSDoc type.
+		{ name: 'clean-types.ts', source: 'type Alias = MissingType;\nlet v: AlsoMissing | undefined;\nclass C implements NotThere {}\ninterface I extends NotEither {}\nconsole.log(typeof missingGlobal, v, new C(), {} as I as Alias);\n' },
+		{ name: 'clean-jsdoc.js', source: '/** @type {MissingDocType} */\nconst x = 1;\nconsole.log(x);\n' },
+		// ...but these are, because they run.
+		{ name: 'class-extends.ts', source: 'class D extends MissingBase {}\nnew D();\n', code: 2304 },
+		{ name: 'typeof-member.ts', source: 'console.log(typeof missingRoot.member);\n', code: 2304 },
 	];
 	const dir = path.join(repo, '.work', 'check-names-self-test');
 	const sources = new Map(SELF_TEST.map(t => [path.join(dir, t.name), t.source]));
 	const got = nameProblems(ts, tree, [...sources.keys()], sources);
 	const problems: string[] = [];
 	for (const t of SELF_TEST) {
-		const mine = got.filter(p => p.file.endsWith(t.name));
+		const mine = got.filter(p => path.basename(p.file) === t.name);
 		if (t.code === undefined && mine.length) {
 			problems.push(`self-test: the clean file was reported: ${mine.map(p => `${p.code} ${p.message}`).join('; ')}`);
 		} else if (t.code !== undefined && !mine.some(p => p.code === t.code)) {
@@ -202,7 +255,7 @@ if (import.meta.main) {
 		console.error('check-names: the self-test failed, so a clean result below would not be evidence');
 		process.exit(1);
 	}
-	console.log(`check-names self-test: ok (${self.injected} injected defects reported, the clean file not)`);
+	console.log(`check-names self-test: ok (${self.injected} injected defects reported, the clean files not)`);
 	const files = trackedScripts(listFile);
 	const problems = nameProblems(ts, path.resolve(tree), files);
 	for (const p of problems) {
