@@ -189,11 +189,11 @@
 		},
 		{
 			"id": "fixture:test/agentic/runner/mitm-extension",
-			"runBy": "test/agentic/runner/runner.ts (macOS editor, sbx tab, local only)",
+			"runBy": "test/agentic/runner/runner.ts --build g --app release (macOS editor, sbx tab, local only)",
 			"evidence": [
 				{
-					"record": "docs/edr/20261109-liveness-gate.md",
-					"date": "2026-11-06"
+					"record": "docs/edr/20261208-agentic-runner-refresh.md",
+					"date": "2026-12-08"
 				}
 			]
 		},
