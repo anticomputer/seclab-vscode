@@ -72,5 +72,7 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=12288
         run: npm run typecheck-client
+      - name: No name in our own scripts would throw a ReferenceError (upstream's pinned TypeScript)
+        run: node build/check-names.ts "$PB_SRC"
       - name: Every patched file is reachable from the desktop build or the REH
         run: node build/check-patch-reach.ts "$PB_SRC"

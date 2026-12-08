@@ -133,13 +133,6 @@ if (args.has('--self-test')) {
 		['container', 'seclab-it-4af231-broker'], ['network', 'seclab-t-lih2z3i4s2dizitdpovzfpyi7y-net'], ['network', 'seclab-t-lih2z3i4s2dizitdpovzfpyi7y-egress'], ['volume', 'seclab-t-lih2z3i4s2dizitdpovzfpyi7y-home'],
 		['image', 'seclab-tab-oci:local'], ['image', 'seclab-broker-it-harness:test'], ['image', 'seclab-broker-spike-0123456789abcdef:local'],
 		['image', 'seclab-tool-gitleaks:8.30.1-e3e2f34c682a'], ['image', 'seclab-attest:local']];
-	// Unit tests and fixtures name tags as data: their literals keep nothing live; harness code does.
-	for (const [f, want] of [['test/driver/driver.test.ts', false], ['broker/tests/test_image.py', false], ['test/containment/fixtures/x/tasks.json', false],
-		['test/harness.ts', true], ['tabd/test/e2e-broker.ts', true], ['sandbox/oci/build-images.sh', true], ['AGENTS.md', true]] as Array<[string, boolean]>) {
-		if (keepsTagsLive(f) !== want) {
-			bad.push(`keepsTagsLive(${f}): got ${!want}, want ${want}`);
-		}
-	}
 	const no: Array<[keyof typeof OURS, string]> = [['sandbox', 'copilot-bla'], ['sandbox', 'seclab-example-kit-base'], ['image', 'seclab-example-a:test-caching'],
 		['image', 'seclab-example-b:local'], ['image', 'seclab-example-kit-sast:latest'], ['image', 'seclab-example-kit-base:latest'], ['volume', 'seclab-vscode-work'],
 		['container', 'seclab-example-a-runner'], ['network', 'seclab-example-b-net']];
@@ -147,6 +140,15 @@ if (args.has('--self-test')) {
 		...no.filter(([k, n]) => OURS[k].test(n)).map(([k, n]) => `must not match ${k} ${n}`),
 		// Every per-tab resource maps to its tab, so a real tab's is never removed as a test's.
 		...yes.filter(([, n]) => n.startsWith('seclab-t-') && tabIdOf(n) !== n.slice('seclab-'.length, 'seclab-t-'.length + 26)).map(([k, n]) => `${k} ${n} does not map to its tab`)];
+	// Unit tests and fixtures name tags as data: their literals keep nothing live; harness code does.
+	// (After `bad` exists: before it, a mismatch threw a ReferenceError instead of being reported;
+	// build/check-names.ts found it.)
+	for (const [f, want] of [['test/driver/driver.test.ts', false], ['broker/tests/test_image.py', false], ['test/containment/fixtures/x/tasks.json', false],
+		['test/harness.ts', true], ['tabd/test/e2e-broker.ts', true], ['sandbox/oci/build-images.sh', true], ['AGENTS.md', true]] as Array<[string, boolean]>) {
+		if (keepsTagsLive(f) !== want) {
+			bad.push(`keepsTagsLive(${f}): got ${!want}, want ${want}`);
+		}
+	}
 	// Falco sensors (PS-1): an orphan is one whose tabd pid is dead or now runs something else;
 	// a live tabd's sensor, a label that disagrees with the name, a sensor not labelled with
 	// this namespace and boot (PS-2) and other names are never claimed.

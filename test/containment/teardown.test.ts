@@ -345,6 +345,35 @@ for (const d of decoys) {
 	check('and a dead helper is not reported as a stray', !strayHelpers().some(p => p.pid === leak.pid));
 }
 
+// THE AGENTIC-RUNNER REGRESSION (liveness refresh, 2026-12-08). `runner.ts check` threw on a
+// renamed variable after printing its verdict and before it called the teardown gate, for four
+// weeks, so a run left its editor, tab and beacon behind. Whatever `check` does, the gate must
+// run: here `check` throws at once (the run's build record is missing), and the stand-in editor
+// carrying the run's profile must be gone afterwards.
+{
+	const arDir = path.join(base, 'ar-run');
+	// A short profile under ~/.seclab-test, as the runner requires (macOS caps the socket path the
+	// profile holds at 104 bytes, and a worktree path is too long; review LNR-3). Teardown removes it.
+	const arUdd = path.join(os.homedir(), '.seclab-test', `tdt-ar-${process.pid}`);
+	fs.mkdirSync(arUdd, { recursive: true });
+	writeManifest(arDir, { userDataDir: arUdd, tabs: [] });
+	writeSnapshot(arDir);
+	const arEditor = spawn(process.execPath, [decoyStub, `--user-data-dir=${arUdd}`], { detached: true, stdio: 'ignore' });
+	arEditor.unref();
+	spawnSync('sleep', ['0.5']);
+	check('agentic runner: the stand-in editor is running', alive(arEditor.pid!));
+	const r = spawnSync(process.execPath, [path.join(repoRoot, 'test/agentic/runner/runner.ts'), 'check', arUdd, '--run-dir', arDir],
+		{ encoding: 'utf8', timeout: 120_000 });
+	check('agentic runner: a check that throws exits non-zero', r.status !== 0 && /seclab-run-build\.json/.test(r.stderr ?? ''), `status ${r.status}`);
+	spawnSync('sleep', ['0.5']);
+	check('agentic runner: a check that throws still tears the run down', !alive(arEditor.pid!), `pid ${arEditor.pid}`);
+	check('agentic runner: and removes the run profile', !fs.existsSync(arUdd));
+	try {
+		process.kill(arEditor.pid!, 'SIGKILL');
+	} catch { /* gone */ }
+	fs.rmSync(arUdd, { recursive: true, force: true });
+}
+
 for (const pid of [editor.pid!, helper]) {
 	try {
 		process.kill(pid, 'SIGKILL');
