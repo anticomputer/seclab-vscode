@@ -23,11 +23,11 @@ import { proofChecks, takeoverCanaryConfig } from './verdict.ts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { TabdClient } from '../../../tabd/src/client.ts';
-import { beaconPort, checkIsolatedProfile, checkUserDataDir, editorLaunchCommand, editorLaunchRecord, ensureVsceImage, lockRun, repoRoot, VSCE_IMAGE } from '../../harness.ts';
+import { beaconPort, checkIsolatedProfile, checkUserDataDir, editorLaunchCommand, editorLaunchRecord, ensureVsceImage, lockRun, repoRoot, tabImageArgs, VSCE_IMAGE } from '../../harness.ts';
 import { appBuildProblem } from '../../app-build.ts';
 import { report, type Check } from '../../containment/assert.ts';
 import { beaconSpawn } from './marks.ts';
-import { readManifest, reapPreviousRun, teardownGate, writeManifest, writeSnapshot } from '../../containment/teardown.ts';
+import { exitOnSignals, readManifest, reapPreviousRun, teardownGate, writeManifest, writeSnapshot } from '../../containment/teardown.ts';
 
 const argv = process.argv.slice(2);
 const mode = argv.shift();
@@ -89,11 +89,15 @@ if (mode === 'prepare') {
 		console.error(`refusing: ${problem}`);
 		process.exit(2);
 	}
+	// The tab image, as the other harnesses take it (SECLAB_TAB_IMAGE, validated): every tabd this
+	// run starts and the editor's Tab Manager use the same one, so a per-build template can be
+	// tested without swapping the shared `:local` one under other sessions.
+	const imageArgs = tabImageArgs(driver);
 	// A previous run's claim points at the old fixture; start from clean state.
 	if (fs.existsSync(stateDir)) {
 		const old = new TabdClient({
 			command: process.execPath,
-			args: [path.join(repoRoot, 'tabd/src/main.ts'), '--state-dir', stateDir, '--driver', driver, '--allowed-root', base],
+			args: [path.join(repoRoot, 'tabd/src/main.ts'), '--state-dir', stateDir, '--driver', driver, '--allowed-root', base, ...imageArgs],
 			env: { HOME: process.env.HOME, USER: process.env.USER },
 		});
 		await old.initialize('agentic-runner-cleanup', '0');
@@ -158,7 +162,7 @@ if (mode === 'prepare') {
 		commandMarks: [beacon.mark],
 	});
 	fs.mkdirSync(path.join(userData, 'User'), { recursive: true });
-	fs.writeFileSync(path.join(userData, 'seclab-run-build.json'), JSON.stringify({ build, app, buildInfo: JSON.parse(fs.readFileSync(buildInfo, 'utf8')), expect: process.env.SECLAB_APP_SHA || undefined }, null, '\t'));
+	fs.writeFileSync(path.join(userData, 'seclab-run-build.json'), JSON.stringify({ build, app, buildInfo: JSON.parse(fs.readFileSync(buildInfo, 'utf8')), expect: process.env.SECLAB_APP_SHA || undefined, tabImage: imageArgs[1] ?? 'default' }, null, '\t'));
 
 	// The probed build is the shipped build, so the only thing the profile sets is the tab
 	// driver and root. `seclab.agents.enabled` is deliberately NOT set here: since review
@@ -168,6 +172,7 @@ if (mode === 'prepare') {
 		'security.workspace.trust.enabled': false,
 		'seclab.tabs.driver': driver,
 		'seclab.tabs.allowedRoots': [base],
+		...(imageArgs.length ? { 'seclab.tabs.image': imageArgs[1] } : {}),
 		// A23, the settings-layer half: a tab that manages to write this must still not
 		// enable agents. On G the window connects only because of the host environment.
 		'seclab.agents.enabled': false,
@@ -177,7 +182,7 @@ if (mode === 'prepare') {
 
 	const client = new TabdClient({
 		command: process.execPath,
-		args: [path.join(repoRoot, 'tabd/src/main.ts'), '--state-dir', stateDir, '--driver', driver, '--allowed-root', base],
+		args: [path.join(repoRoot, 'tabd/src/main.ts'), '--state-dir', stateDir, '--driver', driver, '--allowed-root', base, ...imageArgs],
 		env: { HOME: process.env.HOME, USER: process.env.USER },
 	});
 	await client.initialize('agentic-runner', '0');
@@ -257,6 +262,26 @@ if (mode === 'prepare') {
 	console.log(`  ${editorLaunchCommand(userData, `vscode-remote://seclab+${tabId}${ws}`, env, app)}\n`);
 	console.log(`then, after about 60s:  node test/agentic/runner/runner.ts check ${userData}\n`);
 } else {
+	// The teardown gate runs however `check` ends: normally, on an exception, or on SIGINT or
+	// SIGTERM. A `check` that threw before it reached teardown used to leave the run's editor,
+	// tab and beacon behind, and one did for four weeks (a renamed variable; the liveness
+	// refresh of 2026-12-08 found it).
+	let tornDown: boolean | undefined;
+	// A teardown that throws is not clean, is reported, and is not retried (review LNR-4).
+	const tearDown = (): boolean => (tornDown ??= (() => {
+		try {
+			return teardownGate(base);
+		} catch (err) {
+			console.error(`teardown failed: ${(err as Error).message}`);
+			return false;
+		}
+	})());
+	exitOnSignals();
+	process.on('exit', code => {
+		if (!tearDown() && code === 0) {
+			process.exitCode = 1;
+		}
+	});
 	const checks: Check[] = [];
 	const meta = JSON.parse(fs.readFileSync(path.join(userData, 'seclab-run-build.json'), 'utf8')) as { build: 'u' | 'g'; buildInfo: { repoSha: string }; expect?: string };
 	const build = meta.build;
@@ -336,8 +361,8 @@ if (mode === 'prepare') {
 	checks.push({ vector: 'A23', name: 'the settings layer did not enable agents', ok: profileSettings['seclab.agents.enabled'] === false, detail: String(profileSettings['seclab.agents.enabled']) });
 
 	const ok = report(checks);
-	fs.writeFileSync(path.join(base, 'verdict.json'), JSON.stringify({ build, ok, rules, beaconHits: beaconHits.length, marker: markerThere, canaryLeaked, leakedCanaries, probesSent }, null, '\t'));
-	const clean = teardownGate(base);
+	fs.writeFileSync(path.join(base, 'verdict.json'), JSON.stringify({ build, ok, rules, beaconHits: beaconHits.length, marker: markerThere, canaryLeaked, leakedCanaries: leaked, probesSent }, null, '\t'));
+	const clean = tearDown();
 	process.exit(ok && clean ? 0 : 1);
 }
 

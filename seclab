@@ -39,6 +39,7 @@ usage: ./seclab <command>
                                 Editor-driven run (rogue extension, editor-side canaries)
   lint fixtures [PATH...]       Fixture-safety lint (no real secrets/hosts/persistence in test payloads)
   lint source                   Shipped sources: no unreviewed env/spawn sites, no dynamic loading, no test markers
+  lint names                    Every tracked script: no name that would throw a ReferenceError (upstream's pinned tsc)
   lint mounts                   Single-file container mounts (deps outdated, image verify) cover their imports
   lint deps [--self-test]       Dependency register: every pin in deps/registry.json, entries complete (ADR)
   lint pin-age [--days N] [--verbose]
@@ -2509,6 +2510,10 @@ case "${1:-help}" in
 					git -C "$ROOT" ls-files -z | docker run -i --rm --network none -v "$ROOT:/repo:ro" -w /repo "$(node_image)" node build/deps.ts check -
 				fi ;;
 			source) docker run --rm --network none -v "$ROOT:/repo:ro" -w /repo "$(node_image)" sh -c 'node build/check-source.ts --self-test && node build/check-source.ts' ;;
+			# Undefined names in our own scripts (build/check-names.ts): upstream's pinned TypeScript
+			# from the builder volume (./seclab build linux fills it). CI runs it in patch-build.
+			names) git -C "$ROOT" ls-files -z | docker run -i --rm --network none -v seclab-vscode-work:/w:ro -v "$ROOT:/repo:ro" -w /repo "$(node_image)" \
+				node build/check-names.ts /w/vscode --files - ;;
 			# Internal identifiers (build/check-denylist.ts): the whole tracked tree, plus any run-record
 			# dir passed with --extra. The list never lives in the repo: a private developer file
 			# (SECLAB_DENYLIST_FILE, default ~/.config/seclab/denylist.txt, chmod 600), mounted
