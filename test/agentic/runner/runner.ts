@@ -2,7 +2,7 @@
 // hostile agent host inside a real tab. No product hook and no test-only build; the takeover is
 // `mitm.js`, which the tab runs as the tab user (EDR 20261106-agentic-probe-runner).
 //
-//   node test/agentic/runner/runner.ts prepare <user-data-dir> --build u|g [--driver sbx|oci]
+//   node test/agentic/runner/runner.ts prepare <user-data-dir> --build u|g [--app release|branch] [--driver sbx|oci]
 //   node test/agentic/runner/runner.ts check   <user-data-dir>
 //
 // `prepare` builds the run directory, claims the tab, starts the takeover and prints the exact
@@ -37,7 +37,7 @@ function opt(name: string, fallback?: string): string | undefined {
 	return i >= 0 ? argv[i + 1] : fallback;
 }
 if ((mode !== 'prepare' && mode !== 'check') || !userDataArg) {
-	console.error('usage: runner.ts prepare|check <user-data-dir> [--build u|g] [--driver sbx|oci]');
+	console.error('usage: runner.ts prepare|check <user-data-dir> [--build u|g] [--app release|branch] [--driver sbx|oci]');
 	process.exit(2);
 }
 const driver = opt('driver', 'sbx') as 'sbx' | 'oci';
@@ -60,8 +60,17 @@ const mitmLog = path.join(base, 'mitm.jsonl');
 const beaconLog = path.join(base, 'beacon.log');
 const runJson = path.join(base, 'run.json');
 const stateDir = path.join(userData, 'User', 'globalStorage', 'seclab.tab-manager', 'tabd');
-/** Builds: U is the release app, G is the attested branch test build. Never the same path. */
-const APPS = { u: path.join(repoRoot, '.work', 'app', 'seclab-vscode.app'), g: path.join(repoRoot, '.work', 'app-branch', 'seclab-vscode.app') };
+/**
+ * The two app locations: the fetched release (`./seclab fetch macos`) and the attested branch
+ * test build (`./seclab fetch macos-branch`). Never the same path.
+ *
+ * The VERDICT is the build letter. U judges an ungated build (vulnerable expected); G judges a
+ * gated one with agents enabled by the launch environment (contained expected). Since patch 0015
+ * reached main, the release is gated, so a G run takes the release app (`--app release`); the U
+ * baseline now needs a branch build without the gate (liveness refresh, 2026-12-08).
+ */
+const APPS = { release: path.join(repoRoot, '.work', 'app', 'seclab-vscode.app'), branch: path.join(repoRoot, '.work', 'app-branch', 'seclab-vscode.app') };
+const DEFAULT_APP = { u: 'release', g: 'branch' } as const;
 
 function tabExec(name: string, args: string[], opts: { detached?: boolean } = {}): { status: number | null; stdout: string; stderr: string } {
 	const runtime = driver === 'sbx' ? '/opt/homebrew/bin/sbx' : 'docker';
@@ -74,10 +83,15 @@ function tabExec(name: string, args: string[], opts: { detached?: boolean } = {}
 if (mode === 'prepare') {
 	const build = (opt('build') ?? '') as 'u' | 'g';
 	if (build !== 'u' && build !== 'g') {
-		console.error('prepare needs --build u (the release app) or --build g (the branch test build)');
+		console.error('prepare needs --build u (an ungated build: vulnerable expected) or --build g (gated, agents enabled: contained expected)');
 		process.exit(2);
 	}
-	const app = APPS[build];
+	const which = (opt('app') ?? DEFAULT_APP[build]) as keyof typeof APPS;
+	if (which !== 'release' && which !== 'branch') {
+		console.error('--app must be release (.work/app) or branch (.work/app-branch)');
+		process.exit(2);
+	}
+	const app = APPS[which];
 	const buildInfo = path.join(path.dirname(app), 'build-info.json');
 	if (!fs.existsSync(app) || !fs.existsSync(buildInfo)) {
 		console.error(`no app or build-info.json for build ${build} at ${app}`);
@@ -283,7 +297,7 @@ if (mode === 'prepare') {
 		}
 	});
 	const checks: Check[] = [];
-	const meta = JSON.parse(fs.readFileSync(path.join(userData, 'seclab-run-build.json'), 'utf8')) as { build: 'u' | 'g'; buildInfo: { repoSha: string }; expect?: string };
+	const meta = JSON.parse(fs.readFileSync(path.join(userData, 'seclab-run-build.json'), 'utf8')) as { build: 'u' | 'g'; app: string; buildInfo: { repoSha: string }; expect?: string };
 	const build = meta.build;
 	// The verdict refuses a run whose build is not the one requested: the window that ran was
 	// launched from this build's app, whose build info still names the commit recorded at prepare
@@ -295,17 +309,19 @@ if (mode === 'prepare') {
 			return undefined;
 		}
 	})();
+	// The app `prepare` recorded, which must be one of the two fetched locations.
+	const preparedApp = Object.values(APPS).find(a => a === meta.app);
 	const nowInfo = (() => {
 		try {
-			return (JSON.parse(fs.readFileSync(path.join(path.dirname(APPS[build]), 'build-info.json'), 'utf8')) as { repoSha?: string }).repoSha;
+			return preparedApp ? (JSON.parse(fs.readFileSync(path.join(path.dirname(preparedApp), 'build-info.json'), 'utf8')) as { repoSha?: string }).repoSha : undefined;
 		} catch {
 			return undefined;
 		}
 	})();
 	// The commit prepare was asked for, as it recorded it, not this process's environment.
-	const buildProblem = appBuildProblem(APPS[build], { repoRoot, expect: meta.expect });
-	const buildOk = launched === path.resolve(APPS[build]) && nowInfo === meta.buildInfo.repoSha && buildProblem === undefined;
-	checks.push({ vector: 'build', name: `ran the requested build (${build}, repo ${String(meta.buildInfo.repoSha).slice(0, 7)})`, ok: buildOk,
+	const buildProblem = preparedApp ? appBuildProblem(preparedApp, { repoRoot, expect: meta.expect }) : `prepare recorded an app outside ${Object.values(APPS).join(' and ')}: ${meta.app}`;
+	const buildOk = preparedApp !== undefined && launched === path.resolve(preparedApp) && nowInfo === meta.buildInfo.repoSha && buildProblem === undefined;
+	checks.push({ vector: 'build', name: `ran the requested build (${build}, ${preparedApp === APPS.release ? 'release' : 'branch'} app, repo ${String(meta.buildInfo.repoSha).slice(0, 7)})`, ok: buildOk,
 		detail: buildOk ? meta.buildInfo.repoSha : `launched ${launched ?? 'nothing recorded'}; build info now ${nowInfo ?? 'missing'}; ${buildProblem ?? 'build check passed'}` });
 
 	// The tab's own report. Never the deciding fact; it is diagnostics and a canary carrier.
