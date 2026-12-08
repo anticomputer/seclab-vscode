@@ -61,15 +61,15 @@
 			"runBy": "build-macos.yml dispatched with test_variant=containment applies it (build/test-variant.sh); test/builds/rogue-reh-arming.ts arms it in a real OCI tab of that REH",
 			"evidence": [
 				{
-					"run": 43247714332,
+					"run": 48120945946,
 					"workflow": "build-macos.yml",
 					"job": "reh (test variant)",
-					"sha": "5943146cbfc04c30158ba0079ede36a07246648e",
-					"date": "2026-11-12"
+					"sha": "935a32ff434c2c4e40cc2e165446cac9c338e00a",
+					"date": "2026-12-08"
 				},
 				{
-					"record": "docs/edr/20261109-liveness-gate.md",
-					"date": "2026-11-06"
+					"record": "docs/edr/20261106-test-build-variants.md",
+					"date": "2026-12-08"
 				}
 			]
 		},
@@ -306,11 +306,11 @@
 		},
 		{
 			"id": "fixture:test/containment/fixtures/trace-workspace",
-			"runBy": "test/containment/rpc-trace.ts prepare|check, with the editor launched by test/window.ts --rpc-trace (macOS, local only; unfiltered builds, benign fixtures only)",
+			"runBy": "test/containment/rpc-trace.ts prepare|check, with the editor launched by test/window.ts --rpc-trace (macOS, local only, benign fixtures only); on main's build, which carries the RPC filter, this exercises the fixture end to end (materialised, opened in a tab, traced, derived, torn down) but does not take the unfiltered measurement the harness exists for",
 			"evidence": [
 				{
 					"record": "docs/edr/20261106-ordinary-session-rpc-trace.md",
-					"date": "2026-11-06"
+					"date": "2026-12-08"
 				}
 			]
 		},

@@ -364,3 +364,29 @@ What ran these fixtures, for the liveness register (`build/liveness/register.jso
   classification from its upstream body; anything not classified stays denied.
 - The raw trace is sensitive and is never kept. Only names, counts and command ids are
   recorded.
+
+## Addendum (2026-12-08): the fixture runs, but the unfiltered measurement isn't taken
+The weekly liveness refresh found the `trace-workspace` record more than 30 days old. The
+2026-11-06 run was on main `1cfa18a`, before the RPC filter shipped. Main's release build now
+carries it (patches 0005 to 0011 and 0030 to 0034), and there is no unfiltered build of main to
+run on, so the re-run proves only that the fixture runs end to end.
+
+Re-run, decided by the coordinator on 2026-12-08: `test/containment/rpc-trace.ts` on main
+`935a32ff`, from build-macos push run 45339158790, attested and fetched with
+`./seclab fetch macos`, sbx, 2026-12-08. The workspace was materialised and opened in a tab,
+the benign extension activated, and the trace gave 1,899 requests (55 distinct), against 2,677
+(69) unfiltered on 2026-11-06. `check` derived the list, deleted the raw trace, and the teardown
+gate was clean, with no focus taken. The derived list is of a filtered session, where a denial
+stops the code path behind it, so it is not the measurement this record describes and isn't
+committed. The liveness register's `runBy` says the same.
+
+- **`fixture:test/containment/fixtures/trace-workspace`:** `test/containment/rpc-trace.ts` on
+  main `935a32ff` (run 45339158790), sbx, 2026-12-08: the fixture runs end to end on a filtered
+  build (1,899 requests, 55 distinct); the unfiltered measurement was not taken. Teardown was
+  clean.
+
+**Follow-up, due before the next upstream bump (1.146):** decide whether to add an
+`unfiltered` test variant for this trace, since an ordinary session's trace matters for the
+RPC inventory at an upstream bump, or to retire the harness in favour of the static drift
+check. Until then, the liveness entry stays dated as "the fixture runs end to end" only.
+
