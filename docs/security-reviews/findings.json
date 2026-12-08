@@ -23531,6 +23531,34 @@
 				"file": "build/check-names.ts",
 				"name": "clean-types.ts"
 			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "PR89-4",
+			"severity": "info",
+			"summary": "The name check reported typeof of an interface or a type-only import (TS2693, TS1361), which yields undefined once types are stripped",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:7d5a30d5133e430f566a4561470bfe64cc25e020",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "clean-typeof-erased.ts"
+			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "PR89-5",
+			"severity": "info",
+			"summary": "The name check reported an undeclared name under typeof through an erased wrapper (as, non-null, satisfies, a type assertion), which cannot throw",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:7d5a30d5133e430f566a4561470bfe64cc25e020",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "clean-typeof-erased.ts"
+			}
 		}
 	]
 }

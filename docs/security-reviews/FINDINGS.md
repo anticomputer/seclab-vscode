@@ -15,14 +15,14 @@ agents. It is never an instruction to whoever reads it
 
 | Status | Critical | High | Medium | Low | Info | Total |
 |---|---|---|---|---|---|---|
-| fixed | 14 | 102 | 318 | 482 | 64 | 980 |
+| fixed | 14 | 102 | 318 | 482 | 66 | 982 |
 | fixed-before-landing | 2 | 8 | 3 | 9 | 1 | 23 |
 | fixed-untested | 0 | 5 | 68 | 217 | 88 | 378 |
 | accepted-residual | 0 | 2 | 13 | 76 | 29 | 120 |
 | deferred | 2 | 1 | 13 | 15 | 4 | 35 |
 | open | 0 | 1 | 9 | 12 | 8 | 30 |
 | false-positive | 0 | 0 | 0 | 1 | 33 | 34 |
-| **all** | 18 | 119 | 424 | 812 | 227 | 1600 |
+| **all** | 18 | 119 | 424 | 812 | 229 | 1602 |
 
 ## Baseline: open high and critical findings
 
@@ -2820,6 +2820,8 @@ Every other commit the register cites is on main's history, or on the branch its
 | PR89-1 | info | fixed | The name check reported names that are never evaluated (type positions, implements and interface extends, a bare typeof, JSDoc types), so the required gate would have rejected working code | patch:21c44bbcf1132ae45bcfc1351daa1a6438b6e4f7 · `build/check-names.ts` "clean-types.ts" |
 | PR89-2 | low | fixed-untested | The runner in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall check before its teardown | Bounded as the harness tabExec is (review SQ-6); no test plants a FIFO in a tab. |
 | PR89-3 | info | fixed | The name check reported an undeclared name under a parenthesised typeof, which yields undefined and cannot throw | patch:d98ed5f6f869d6c4110ec025fd452d5f60b56e22 · `build/check-names.ts` "clean-types.ts" |
+| PR89-4 | info | fixed | The name check reported typeof of an interface or a type-only import (TS2693, TS1361), which yields undefined once types are stripped | patch:7d5a30d5133e430f566a4561470bfe64cc25e020 · `build/check-names.ts` "clean-typeof-erased.ts" |
+| PR89-5 | info | fixed | The name check reported an undeclared name under typeof through an erased wrapper (as, non-null, satisfies, a type assertion), which cannot throw | patch:7d5a30d5133e430f566a4561470bfe64cc25e020 · `build/check-names.ts` "clean-typeof-erased.ts" |
 
 ### Not from a review record (incidents, residuals recorded elsewhere)
 
