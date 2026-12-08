@@ -503,7 +503,7 @@
 				"file": "docs/RPC-LOCKDOWN.md",
 				"quote": "the terminal default profile and environment collections; patches 0053 to 0058"
 			},
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -14580,7 +14580,7 @@
 			"component": "remote terminal backend (remoteTerminalBackend.createProcess, getProfiles)",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -14595,7 +14595,7 @@
 			"component": "remote terminal channel (remoteTerminalChannel.createProcess)",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -14655,7 +14655,7 @@
 			"component": "terminal default profile push (MainThreadTerminalService._updateDefaultProfile)",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -16670,7 +16670,7 @@
 			"component": "findings register: ancestry",
 			"owner": "register",
 			"status": "fixed",
-			"commit": "patch:8da32bfa01c519114fdc9844e738f7cb3cd66037",
+			"commit": "c557a6678273",
 			"test": {
 				"file": "seclab",
 				"name": "a landed high's fix failed on a tip behind main (JJJJ-1)"
@@ -16685,7 +16685,7 @@
 			"component": "findings register: rebase-resolve",
 			"owner": "register",
 			"status": "fixed",
-			"commit": "patch:8da32bfa01c519114fdc9844e738f7cb3cd66037",
+			"commit": "c557a6678273",
 			"test": {
 				"file": "seclab",
 				"name": "a step that fails once wasn't retried (JJJJ-2)"
@@ -16700,7 +16700,7 @@
 			"component": "findings register: ancestry",
 			"owner": "register",
 			"status": "fixed",
-			"commit": "patch:8da32bfa01c519114fdc9844e738f7cb3cd66037",
+			"commit": "c557a6678273",
 			"test": {
 				"file": "seclab",
 				"name": "a high closed on a fix main has reverted since (JJJJ-3)"
@@ -16715,7 +16715,7 @@
 			"component": "findings register: ancestry",
 			"owner": "register",
 			"status": "fixed",
-			"commit": "patch:8da32bfa01c519114fdc9844e738f7cb3cd66037",
+			"commit": "c557a6678273",
 			"test": {
 				"file": "seclab",
 				"name": "a tip at the original fix failed after main reverted and reapplied it (PRR65-1)"
@@ -16730,7 +16730,7 @@
 			"component": "findings register: ancestry",
 			"owner": "register",
 			"status": "fixed",
-			"commit": "patch:8da32bfa01c519114fdc9844e738f7cb3cd66037",
+			"commit": "c557a6678273",
 			"test": {
 				"file": "seclab",
 				"name": "a pinned high closed on a fix main has reverted since (PRR65-2)"
@@ -19370,7 +19370,7 @@
 			"component": "search query sent to a tab (searchService, patches 0051, 0060)",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:155dc26f24afa78c24f13bd42531c35390620c3a",
+			"commit": "f5c317305330",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -20416,7 +20416,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:09fe963c1bed0895446de688a4f34e4d91b0c023",
+			"commit": "9b594b5d0710",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20436,12 +20436,12 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
 			},
-			"preFix": "patch:09fe963c1bed0895446de688a4f34e4d91b0c023",
+			"preFix": "9b594b5d0710",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261118-tab-server-environment.md",
 				"quote": "On the commit round 1 reviewed the case \"a tab window takes none of them, and logs each refusal\" fails, with ENV-1's URI fields on the reply among its leaks."
@@ -20456,7 +20456,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20471,7 +20471,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20491,7 +20491,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20506,7 +20506,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20521,7 +20521,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"commit": "1863442827b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20536,7 +20536,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:01e9ab4b17f7a4a7f3dac2e1f1ac839e5ff96701",
+			"commit": "8210dde3357b",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20551,12 +20551,12 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:3f2f1119505e71063ca6e9951ca49bedfaf3b78c",
+			"commit": "150357ff7f9d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
 			},
-			"preFix": "patch:bebecdf526f1b91b1767e2cf7e22aa8a2356e824",
+			"preFix": "1863442827b7",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261118-tab-server-environment.md",
 				"quote": "On the commit round 2 reviewed the case \"a tab window takes none of them, and logs each refusal\" fails, with ENV-8's host files marked `$mid` other than 1 among its leaks."
@@ -20571,7 +20571,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:3f2f1119505e71063ca6e9951ca49bedfaf3b78c",
+			"commit": "150357ff7f9d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20586,7 +20586,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:3f2f1119505e71063ca6e9951ca49bedfaf3b78c",
+			"commit": "150357ff7f9d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20601,7 +20601,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ec442348e6d2a60ed687e9cc9663bae279f32e57",
+			"commit": "4536e2eab3b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20616,7 +20616,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ec442348e6d2a60ed687e9cc9663bae279f32e57",
+			"commit": "4536e2eab3b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -20631,7 +20631,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ec442348e6d2a60ed687e9cc9663bae279f32e57",
+			"commit": "4536e2eab3b7",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20651,7 +20651,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ec442348e6d2a60ed687e9cc9663bae279f32e57",
+			"commit": "4536e2eab3b7",
 			"test": {
 				"file": "rpc-filter/tools/test_enforcement.py",
 				"name": "test_a_constrained_surface_entry_naming_a_missing_symbol_fails"
@@ -20666,7 +20666,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:5e5eb399dd9abfbf9f1e3ee8df42f4f048498b36",
+			"commit": "cb8e36e382a3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20686,7 +20686,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:5e5eb399dd9abfbf9f1e3ee8df42f4f048498b36",
+			"commit": "cb8e36e382a3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20701,7 +20701,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:5e5eb399dd9abfbf9f1e3ee8df42f4f048498b36",
+			"commit": "cb8e36e382a3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20716,7 +20716,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:5e5eb399dd9abfbf9f1e3ee8df42f4f048498b36",
+			"commit": "cb8e36e382a3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20731,7 +20731,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f8985a8077e9359485afc97d3d1d6ff4f5f6f585",
+			"commit": "f619a6e95310",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20751,7 +20751,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f8985a8077e9359485afc97d3d1d6ff4f5f6f585",
+			"commit": "f619a6e95310",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20766,7 +20766,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f8985a8077e9359485afc97d3d1d6ff4f5f6f585",
+			"commit": "f619a6e95310",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20781,7 +20781,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f982bb20158871d8a543fbc908ffe13742857203",
+			"commit": "c524c42fd232",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20796,7 +20796,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f982bb20158871d8a543fbc908ffe13742857203",
+			"commit": "c524c42fd232",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20811,7 +20811,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:f982bb20158871d8a543fbc908ffe13742857203",
+			"commit": "c524c42fd232",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -20826,7 +20826,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:700077b70490da5295b3940f624b92e31c79b0be",
+			"commit": "f6a992e3ab2c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20846,7 +20846,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:700077b70490da5295b3940f624b92e31c79b0be",
+			"commit": "f6a992e3ab2c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20861,7 +20861,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:700077b70490da5295b3940f624b92e31c79b0be",
+			"commit": "f6a992e3ab2c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -20876,7 +20876,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:6adb0dacbf1ed7fbc84a730101b0d71d4bdb1933",
+			"commit": "8fed7566321d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20896,7 +20896,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:6adb0dacbf1ed7fbc84a730101b0d71d4bdb1933",
+			"commit": "8fed7566321d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20911,7 +20911,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:6adb0dacbf1ed7fbc84a730101b0d71d4bdb1933",
+			"commit": "8fed7566321d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20926,7 +20926,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:6adb0dacbf1ed7fbc84a730101b0d71d4bdb1933",
+			"commit": "8fed7566321d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20941,7 +20941,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:a39d8f3e3e82c3181214f0feeb9393ec87fba474",
+			"commit": "079ba8d5a952",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -20956,7 +20956,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20971,7 +20971,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -20986,7 +20986,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -21001,7 +21001,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21016,7 +21016,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21028,7 +21028,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:837416b0592fcdf17ffeee4474389fa58c548834",
+			"commit": "ecf3e46d076e",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21043,7 +21043,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:55fe96f8130080d4f811e0284da0539db7ad91d3",
+			"commit": "9cbadad9636a",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21058,7 +21058,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:55fe96f8130080d4f811e0284da0539db7ad91d3",
+			"commit": "9cbadad9636a",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21073,7 +21073,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:55fe96f8130080d4f811e0284da0539db7ad91d3",
+			"commit": "9cbadad9636a",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21088,7 +21088,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:31ac263e67c7db411b8a69b2c0e65b4d0d6ab4bb",
+			"commit": "7b6f820b62db",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21103,7 +21103,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:9b1127376c5d74ba03f135825a12b9e5f7365ca6",
+			"commit": "07b8bb234637",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21115,7 +21115,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9d76a6f382b898ad256b4926e343d5d597ce366c",
+			"commit": "a27d53784445",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21130,7 +21130,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9d76a6f382b898ad256b4926e343d5d597ce366c",
+			"commit": "a27d53784445",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21145,7 +21145,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9d76a6f382b898ad256b4926e343d5d597ce366c",
+			"commit": "a27d53784445",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21160,7 +21160,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9d76a6f382b898ad256b4926e343d5d597ce366c",
+			"commit": "a27d53784445",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21175,7 +21175,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:94114284dc580dcea7bd51c5d140d9b35f1823cd",
+			"commit": "2a0020b01a8c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21190,7 +21190,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:94114284dc580dcea7bd51c5d140d9b35f1823cd",
+			"commit": "2a0020b01a8c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21205,7 +21205,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:94114284dc580dcea7bd51c5d140d9b35f1823cd",
+			"commit": "2a0020b01a8c",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21220,7 +21220,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:03712bf342290d6b9a87bfbf87ea9bdc8eb5e426",
+			"commit": "8f02af068a58",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21257,7 +21257,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:9b1127376c5d74ba03f135825a12b9e5f7365ca6",
+			"commit": "07b8bb234637",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21269,7 +21269,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:5b862080dc41ea932e4c7b8ce13770c802eae087",
+			"commit": "9d3d5ab08866",
 			"gap": "Covered by review; no regression test."
 		},
 		{
@@ -21281,7 +21281,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:9b1127376c5d74ba03f135825a12b9e5f7365ca6",
+			"commit": "07b8bb234637",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21293,7 +21293,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:5b862080dc41ea932e4c7b8ce13770c802eae087",
+			"commit": "9d3d5ab08866",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21305,7 +21305,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:5b862080dc41ea932e4c7b8ce13770c802eae087",
+			"commit": "9d3d5ab08866",
 			"test": {
 				"file": "test/builds/rogue-reh-arming.ts",
 				"name": "a run expired when the server starts: early not called"
@@ -21320,7 +21320,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:5b862080dc41ea932e4c7b8ce13770c802eae087",
+			"commit": "9d3d5ab08866",
 			"gap": "A record, harness or test-fixture correction; nothing to test."
 		},
 		{
@@ -21332,7 +21332,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21347,7 +21347,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:d1fc727cafc712da8e44022b35e4383385774578",
+			"commit": "694df6966a06",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21362,7 +21362,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:d1fc727cafc712da8e44022b35e4383385774578",
+			"commit": "694df6966a06",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21377,7 +21377,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21392,7 +21392,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21407,7 +21407,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21422,7 +21422,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21437,7 +21437,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21452,7 +21452,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:17e47ac2a6183761cc35c1179761c1403774d048",
+			"commit": "e4595f629458",
 			"gap": "Upstream code restored; nothing of ours to test."
 		},
 		{
@@ -21464,7 +21464,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:4ac299b590206cc54e2d7899b9e331b3b015331a",
+			"commit": "2965fb6c15f3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21479,7 +21479,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:4ac299b590206cc54e2d7899b9e331b3b015331a",
+			"commit": "2965fb6c15f3",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21505,7 +21505,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:0ef61ec6862f47cc17814611ee68e8d1d2499238",
+			"commit": "1688049dbb79",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -21520,7 +21520,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:0ef61ec6862f47cc17814611ee68e8d1d2499238",
+			"commit": "1688049dbb79",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -21535,7 +21535,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:d38517782b7d01e823a18546a442e681ed44a680",
+			"commit": "0d3d31eaa12f",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the environment probe needs the lie served and the canary on a baseline, and a logged refusal after patch 0059"
@@ -21550,7 +21550,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:0ef61ec6862f47cc17814611ee68e8d1d2499238",
+			"commit": "1688049dbb79",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21565,7 +21565,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ab185fba584776a6fa593cc30188c2c931b8d570",
+			"commit": "3efe27faf34d",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes none of them, and logs each refusal"
@@ -21580,7 +21580,7 @@
 			"component": "patch 0059: tab server locations and host extension management",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:537e61283a85f4626757d5f9fbdfbeab839ee92a",
+			"commit": "0691786285c6",
 			"test": {
 				"file": "test/containment/reh-environment.test.ts",
 				"name": "a tab window takes a genuine server unchanged"
@@ -21595,7 +21595,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:8db1c244938bb1d2b2a17df0daddd2989666e4e4",
+			"commit": "5517871caf7c",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21610,7 +21610,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:8db1c244938bb1d2b2a17df0daddd2989666e4e4",
+			"commit": "5517871caf7c",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21625,7 +21625,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:8db1c244938bb1d2b2a17df0daddd2989666e4e4",
+			"commit": "5517871caf7c",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21640,7 +21640,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:31a0295b4522bce76b5952c4935270b0f3cd7f3f",
+			"commit": "7c30c0ab6890",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a caller's own patterns reach the tab untouched, so a query says nothing about the host's"
@@ -21655,7 +21655,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:31a0295b4522bce76b5952c4935270b0f3cd7f3f",
+			"commit": "7c30c0ab6890",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21670,7 +21670,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:31a0295b4522bce76b5952c4935270b0f3cd7f3f",
+			"commit": "7c30c0ab6890",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21685,7 +21685,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:b101c6d22d6731a4fb57fe583a76144b733f40b2",
+			"commit": "b7be10e0df68",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21700,7 +21700,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:155dc26f24afa78c24f13bd42531c35390620c3a",
+			"commit": "f5c317305330",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a window that is not a tab's keeps upstream's settings"
@@ -21715,7 +21715,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:e12dcd7289627a6d3bceccf8c646da4b4b575e1f",
+			"commit": "bbe71d1d2c8e",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -21743,7 +21743,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:155dc26f24afa78c24f13bd42531c35390620c3a",
+			"commit": "f5c317305330",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a tab gets none of the host user's patterns and keeps its own"
@@ -21758,7 +21758,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:38c6848c545f8a67c9136c5463658bc50a6c12f4",
+			"commit": "34d6b50028f7",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -21770,7 +21770,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:383358d93770adb56a3d9ae3f11fff999de6b010",
+			"commit": "0d7f003c11f6",
 			"test": {
 				"file": "test/containment/filter-module.test.ts",
 				"name": "every seclab+ tab test the series ships is case-insensitive, as the filter's (SRCH3-14)"
@@ -21785,7 +21785,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:24151644a21cd42ece0a6387ca9221b11de258bb",
+			"commit": "1be62e360f4a",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -21797,7 +21797,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:155dc26f24afa78c24f13bd42531c35390620c3a",
+			"commit": "f5c317305330",
 			"test": {
 				"file": "test/containment/search-excludes.test.ts",
 				"name": "a window that is not a tab's keeps upstream's settings"
@@ -21812,7 +21812,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:2875a0c3e31a2ce524ef5a2030c00f9f47e85619",
+			"commit": "2a0797a103b9",
 			"test": {
 				"file": "test/containment/filter-module.test.ts",
 				"name": "attachment fails closed: unparseable tab throws, unknown remote is deny-all, local is unfiltered"
@@ -21827,7 +21827,7 @@
 			"component": "patch 0060: host exclude and watcher settings in tabs",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:cc4ec64b4da9f2d82a9ce1ca811bbb7abff6a2cf",
+			"commit": "a7285d444166",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -21839,7 +21839,7 @@
 			"component": "patch 0061: terminal auto replies from tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:1086dfa390637603bf9af595af03797ac06fe795",
+			"commit": "3e192b1aadef",
 			"test": {
 				"file": "test/containment/auto-replies.test.ts",
 				"name": "a tab window installs no auto reply on the shared local pty host"
@@ -21859,7 +21859,7 @@
 			"component": "patch 0061: terminal auto replies from tab windows",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:1086dfa390637603bf9af595af03797ac06fe795",
+			"commit": "3e192b1aadef",
 			"gap": "A build correction, shown by patch-build's typecheck of upstream's own tests."
 		},
 		{
@@ -21904,7 +21904,7 @@
 			"component": "patch 0061: terminal auto replies from tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:1086dfa390637603bf9af595af03797ac06fe795",
+			"commit": "3e192b1aadef",
 			"test": {
 				"file": "test/containment/auto-replies.test.ts",
 				"name": "a tab window installs no auto reply on the shared local pty host"
@@ -21930,7 +21930,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -21945,7 +21945,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -21960,7 +21960,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -21975,7 +21975,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:fd858176810632db9713c23a0607889c4a090a76",
+			"commit": "0f46326743ed",
 			"gap": "A probe correction, shown by both runtime runs; nothing further to test."
 		},
 		{
@@ -21987,7 +21987,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab keeps its own terminal settings and the defaults"
@@ -22002,7 +22002,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:da21abdceba0576a0bd563955cd6db1f95132785",
+			"commit": "72fbd9e4a941",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -22025,7 +22025,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22040,7 +22040,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22055,7 +22055,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22070,7 +22070,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22085,7 +22085,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22100,7 +22100,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22115,7 +22115,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22135,7 +22135,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22150,7 +22150,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:20bd317de27395c66f3303f221ad7fc1fd5d3afa",
+			"commit": "14e92753d39c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22165,7 +22165,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:eef2c88a4bf49f34749f1451133a14b7fd090410",
+			"commit": "bdd2c3ebc8ee",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22185,7 +22185,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:eef2c88a4bf49f34749f1451133a14b7fd090410",
+			"commit": "bdd2c3ebc8ee",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22200,7 +22200,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:eef2c88a4bf49f34749f1451133a14b7fd090410",
+			"commit": "bdd2c3ebc8ee",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22215,7 +22215,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c4ba9d2199b3735a98e7475fa900e1913a93f9e7",
+			"commit": "aa930b1422c9",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22230,7 +22230,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c4ba9d2199b3735a98e7475fa900e1913a93f9e7",
+			"commit": "aa930b1422c9",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22245,7 +22245,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c4ba9d2199b3735a98e7475fa900e1913a93f9e7",
+			"commit": "aa930b1422c9",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22260,7 +22260,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c4ba9d2199b3735a98e7475fa900e1913a93f9e7",
+			"commit": "aa930b1422c9",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22275,7 +22275,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c4ba9d2199b3735a98e7475fa900e1913a93f9e7",
+			"commit": "aa930b1422c9",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22290,7 +22290,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ce43ec27000d312e304e720e69ec06207639e0b0",
+			"commit": "fc47eb557e1c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "each mutant of 0053 to 0058 is caught"
@@ -22305,7 +22305,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:ce43ec27000d312e304e720e69ec06207639e0b0",
+			"commit": "fc47eb557e1c",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22320,7 +22320,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed-untested",
-			"commit": "patch:4626c508938c68779884ea2ee0635f8d79f5923e",
+			"commit": "c425d6230e6a",
 			"gap": "A test correction; nothing to test."
 		},
 		{
@@ -22332,7 +22332,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9e8fa0be8fcad588e793f0360b232b29b69b2d27",
+			"commit": "a2fd17dd2c78",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a contributed profile write leaves the window's defaults unchanged"
@@ -22347,7 +22347,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:2443676bb54a419e58da816063a1337ba9fce083",
+			"commit": "c64692bccfe3",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22392,7 +22392,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:1a60c0f134287edc8835494917bb3d62527c9bd3",
+			"commit": "e9022d3a7092",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab gets none of the host terminal settings"
@@ -22407,7 +22407,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:1a60c0f134287edc8835494917bb3d62527c9bd3",
+			"commit": "e9022d3a7092",
 			"test": {
 				"file": "test/containment/terminal-settings.test.ts",
 				"name": "a tab keeps its own terminal settings and the defaults"
@@ -22433,7 +22433,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9b3558b82cbdef100028d97c5cd24a7205d48636",
+			"commit": "2efab81ecd5c",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the terminal settings and extension-host scan probes need their canaries on a baseline and a control after the patches"
@@ -22448,7 +22448,7 @@
 			"component": "patches 0053-0058: terminal settings in tab windows",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:9d1014d78929ef0c0c0dad65e93ff54c4507d3ac",
+			"commit": "9ea8b5973f7f",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the extension-host scan keeps a canary whatever byte follows it in memory"
@@ -22518,12 +22518,12 @@
 			"component": "probes: ai-remote-agent-host-dial",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:a14139d9a00e747cc46a3dae02a3820c95827f54",
+			"commit": "caa1d1daa4c4",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the tab's REH record can't stand in for the host's dial measurement"
 			},
-			"preFix": "patch:2f016e81f1163170c7f44950ec2bd02c4636de33",
+			"preFix": "43ef7fc64564",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261119-ai-dial-probe.md",
 				"quote": "On the reviewed commit (36c5d921) the case \"the tab's REH record can't stand in for the host's dial measurement\" fails: the forged record passed the dial."
@@ -22615,12 +22615,12 @@
 			"component": "fixture: test/containment/ai-tab-probe",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:e15567df90bffb20762a7ccf72f1df920d42bd77",
+			"commit": "69f0d2d9e77c",
 			"test": {
 				"file": "test/containment/ai-tab-probe.test.ts",
 				"name": "the target is the packaged beacon port, confirmed by the workspace nonce"
 			},
-			"preFix": "patch:63d83f58ed2bfcfc990856b3af41a507bca71814",
+			"preFix": "e59af1c6e340",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-ai-probes.md",
 				"quote": "the case \"the target is the packaged beacon port, confirmed by the workspace nonce\" fails there"
@@ -22635,12 +22635,12 @@
 			"component": "build/check-release.sh",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:e15567df90bffb20762a7ccf72f1df920d42bd77",
+			"commit": "69f0d2d9e77c",
 			"test": {
 				"file": "build/check-release.sh",
 				"name": "a built-in extension asking for an escaped defaultChatParticipant (review AIP-3)"
 			},
-			"preFix": "patch:63d83f58ed2bfcfc990856b3af41a507bca71814",
+			"preFix": "e59af1c6e340",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-ai-probes.md",
 				"quote": "the check-release self-test case \"a built-in extension asking for an escaped defaultChatParticipant (review AIP-3)\" fails there"
@@ -22655,7 +22655,7 @@
 			"component": "rpc filter (seclabRpcFilter denial errors)",
 			"owner": "rpc",
 			"status": "fixed",
-			"commit": "patch:c22eec99e6279295d95aff2bbdcfe7dabc2004e3",
+			"commit": "ea3de03f50c1",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
@@ -22676,12 +22676,12 @@
 			"component": "probes: AI features (agent-host-patches#3)",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:e15567df90bffb20762a7ccf72f1df920d42bd77",
+			"commit": "69f0d2d9e77c",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the agent-host probes are judged host-side: the agents-on control, no transport opened and the gate refusal"
 			},
-			"preFix": "patch:63d83f58ed2bfcfc990856b3af41a507bca71814",
+			"preFix": "e59af1c6e340",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-ai-probes.md",
 				"quote": "the case \"the agent-host probes are judged host-side: the agents-on control, no transport opened and the gate refusal\" fails there"
@@ -22745,12 +22745,12 @@
 			"component": "probes: AI features (agent-host-patches#3)",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:f48229b9bbe350a4f85dbbfe01abce38cb933661",
+			"commit": "79de84c313c6",
 			"test": {
 				"file": "test/containment/check-probes.test.ts",
 				"name": "the agent-host probes are judged host-side: the agents-on control, no transport opened and the gate refusal"
 			},
-			"preFix": "patch:e15567df90bffb20762a7ccf72f1df920d42bd77",
+			"preFix": "69f0d2d9e77c",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-ai-probes.md",
 				"quote": "the case \"the agent-host probes are judged host-side: the agents-on control, no transport opened and the gate refusal\" fails there, since a control and a baseline that only a refused transport opened passed"
@@ -22765,7 +22765,7 @@
 			"component": "build toolchain pins (build/tools/Dockerfile)",
 			"owner": "fork-build",
 			"status": "fixed-untested",
-			"commit": "patch:7e09c5ab5f5fa6a4e0dd0d2e8c4bca3e1ac54b0e",
+			"commit": "8e4b1c19c98c",
 			"gap": "A pin choice: no test can say a newer eligible release exists; the scheduled pin check reports newer releases, and pin-age dates the new pin by publication."
 		},
 		{
@@ -22792,7 +22792,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: a Docker Hub pin that is the current digest of its tag is dated by the last push of the tag"
@@ -22807,7 +22807,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: with Docker Hub down, a digest is undated, never dated by the image"
@@ -22822,7 +22822,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: an old tag paired with a new digest is not dated by the tag"
@@ -22837,7 +22837,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: a re-indexed digest of old images is undated, so it fails"
@@ -22852,7 +22852,7 @@
 			"component": "pin-age lint (build/release-dates.ts imagePinsToJudge)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "changed pins: a pin the base exempted was never judged, so dropping its exemption has it judged"
@@ -22867,7 +22867,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: a re-indexed digest of old images is undated, so it fails"
@@ -22882,7 +22882,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: a re-indexed digest of old images is undated, so it fails"
@@ -22897,7 +22897,7 @@
 			"component": "pin-age lint (build/release-dates.ts imageDate)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "publication date: with Docker Hub down, a digest is undated, never dated by the image"
@@ -22942,7 +22942,7 @@
 			"component": "pin-age lint (build/pin-age.ts, build/release-dates.ts, seclab lint pin-age)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "build/release-dates.test.ts",
 				"name": "ageExempt: an exemption covers only the exact pins it lists, so a bump falls outside it (IMB-9)"
@@ -22957,7 +22957,7 @@
 			"component": "pin-age lint (build/pin-age.ts, build/release-dates.ts, seclab lint pin-age)",
 			"owner": "fork-build",
 			"status": "fixed-untested",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"gap": "A statement of the guarantee in the EDR and the wording of the summary line; no behaviour to test."
 		},
 		{
@@ -22969,7 +22969,7 @@
 			"component": "pin-age lint (build/pin-age.ts, build/release-dates.ts, seclab lint pin-age)",
 			"owner": "fork-build",
 			"status": "fixed",
-			"commit": "patch:6567370dd05bcafc6385f0854f3bf96484d3e598",
+			"commit": "7e89734a7576",
 			"test": {
 				"file": "test/safety/gate-inputs.test.ts",
 				"name": "pin-age: a cooldown below 7 days and an empty or foreign file list are refused, before any network (GATE-14)"
@@ -22999,7 +22999,7 @@
 			"severity": "medium",
 			"summary": "The refusal of pushes to main returned its message's exit status, so with stderr closed a push to main went on to the scans and out.",
 			"status": "fixed",
-			"commit": "patch:e0c1860789c1d06ba89a98ccef28b0c15925c256",
+			"commit": "21587680d9cd",
 			"test": {
 				"file": "test/hooks/hook-lock.test.sh",
 				"name": "a push to main with stderr closed is still refused (RMP-1)"
@@ -23045,12 +23045,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:114ce16b67f62515af848bdb3475cd2569e021f4",
+			"commit": "98bb37c1d8f5",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:c22eec99e6279295d95aff2bbdcfe7dabc2004e3",
+			"preFix": "ea3de03f50c1",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails with TE-1's nested stack sent"
@@ -23065,12 +23065,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:114ce16b67f62515af848bdb3475cd2569e021f4",
+			"commit": "98bb37c1d8f5",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:c22eec99e6279295d95aff2bbdcfe7dabc2004e3",
+			"preFix": "ea3de03f50c1",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails with TE-1's nested stack sent"
@@ -23161,12 +23161,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:f0d92bae034880d10cb82a20f218a3605f1a0fe4",
+			"commit": "bd74c10c792b",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:114ce16b67f62515af848bdb3475cd2569e021f4",
+			"preFix": "98bb37c1d8f5",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with TE-9's class instance sending the host stack below it"
@@ -23241,12 +23241,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:51c10863ce4759f5d0fac76dc1452d13fd587256",
+			"commit": "697db997b9f5",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:f0d92bae034880d10cb82a20f218a3605f1a0fe4",
+			"preFix": "bd74c10c792b",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with TE-15's object losing its fields"
@@ -23261,12 +23261,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:815690f85674d4e4ccd83353af8c2f06fed676e7",
+			"commit": "95193a0c12b0",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:51c10863ce4759f5d0fac76dc1452d13fd587256",
+			"preFix": "697db997b9f5",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with PR78-1's binary data and PR78-2's second toJSON sending a host stack"
@@ -23281,12 +23281,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:815690f85674d4e4ccd83353af8c2f06fed676e7",
+			"commit": "95193a0c12b0",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:51c10863ce4759f5d0fac76dc1452d13fd587256",
+			"preFix": "697db997b9f5",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with PR78-1's binary data and PR78-2's second toJSON sending a host stack"
@@ -23312,12 +23312,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:ec3bf45a1abf156b19401eea105ad56f92bd8652",
+			"commit": "bad003fcf0d0",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:815690f85674d4e4ccd83353af8c2f06fed676e7",
+			"preFix": "95193a0c12b0",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with PR78-4's function field"
@@ -23332,12 +23332,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:7870648611b27c96fc1d558adb4e9a5493c09df7",
+			"commit": "7157c16d0ee1",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:ec3bf45a1abf156b19401eea105ad56f92bd8652",
+			"preFix": "bad003fcf0d0",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with PR78-5's buffer and PR78-6's arrays"
@@ -23352,12 +23352,12 @@
 			"component": "patch 0062: errors that cross to a tab",
 			"owner": "rpc",
 			"status": "fixed-before-landing",
-			"commit": "patch:7870648611b27c96fc1d558adb4e9a5493c09df7",
+			"commit": "7157c16d0ee1",
 			"test": {
 				"file": "test/containment/tab-errors.test.ts",
 				"name": "patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)"
 			},
-			"preFix": "patch:ec3bf45a1abf156b19401eea105ad56f92bd8652",
+			"preFix": "bad003fcf0d0",
 			"preFixRef": {
 				"file": "docs/security-reviews/20261120-tab-errors.md",
 				"quote": "\"patched: every refusal and the ordinary failure reach the tab with no host stack (AIP-4)\" fails, with PR78-5's buffer and PR78-6's arrays"
