@@ -83,6 +83,8 @@ tests pass, including the absent-gate control.
 | PR89-1 | info | The name check reported names that are never evaluated (type positions, `implements` and interface `extends`, a bare `typeof`, JSDoc types), so the required gate would have rejected working code |
 | PR89-2 | low | The runner's in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall `check` before its teardown |
 | PR89-3 | info | The name check still reported an undeclared name under a parenthesised `typeof`, such as `typeof (x)`, which yields "undefined" and cannot throw |
+| PR89-4 | info | The name check reported `typeof` of an interface or a type-only import (TS2693, TS1361), which yields "undefined" once types are stripped |
+| PR89-5 | info | The name check reported an undeclared name under `typeof` through an erased wrapper (`as`, `!`, `satisfies`, `<T>`), which cannot throw |
 
 **Both fixed.** A resolution diagnostic on a name that is never evaluated is skipped; one the check
 cannot place still counts as code that runs. Clean self-test cases cover each case, and a class
@@ -95,3 +97,9 @@ is. The G run was repeated with the final runner: 12 of 12, the same decisions, 
 before the check, so `typeof (x)` and `typeof ((x))` are skipped like a bare `typeof x`. The clean
 self-test covers both forms, and `typeof (x.y)`, which does run, stays reported. With the unwrap
 removed, the clean cases fail the self-test. Only the name check changed, so the G run stands.
+
+**PR89-4 and PR89-5 fixed** (the review of the push after that). TS2693 and TS1361 go through the
+same not-evaluated filter as "cannot find name". The temporal-dead-zone codes stay out of it,
+because `typeof` of a binding in its dead zone throws, and a self-test case keeps that reported.
+The `as`, non-null, `satisfies` and type-assertion wrappers are unwrapped like parentheses. A clean
+self-test file covers every form, and reverting either change makes the self-test fail.
