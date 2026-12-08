@@ -192,4 +192,5 @@ at all is listed under `noFindings` in `findings.json`.
 | 2026-11-20 | [alpine and rust image bumps, superseding Dependabot #59 (round IMB)](20261120-bump-images-supersede-59.md) | round IMB, by an Opus-class model, of the image bumps that replace Dependabot PR #59: | see record |
 | 2026-11-20 | [the pre-push hook refuses pushes to main (round RMP)](20261120-hook-refuse-main.md) | round RMP, by an Opus-class model, of the shared pre-push hook's refusal of any ref | see record |
 | 2026-11-20 | [errors that cross to a tab carry no host stack (patch 0062, AIP-4)](20261120-tab-errors.md) | see record | see record |
+| 2026-12-08 | [broker Python dependency and docker CLI bumps (round 22)](20261208-broker-dependency-bumps.md) | "deps: broker packaging 26.4, pypi-attestations 0.0.32, sigstore 4.6.0; docker CLI | see record |
 <!-- index:end -->
