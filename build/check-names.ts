@@ -123,7 +123,11 @@ export function notEvaluated(ts: Ts, sf: import('typescript').SourceFile, pos: n
 		return pos < (deepest as import('typescript').Node).getStart(sf);
 	}
 	const id = found as import('typescript').Identifier;
-	if (ts.isTypeOfExpression(id.parent) && id.parent.expression === id) {
+	let operand: import('typescript').Node = id;
+	while (ts.isParenthesizedExpression(operand.parent)) {
+		operand = operand.parent; // `typeof (x)` is still a bare typeof (review on #89)
+	}
+	if (ts.isTypeOfExpression(operand.parent) && operand.parent.expression === operand) {
 		return true;
 	}
 	for (let n: import('typescript').Node | undefined = id.parent; n && n !== sf; n = n.parent) {
@@ -203,11 +207,12 @@ export function selfTest(ts: Ts, tree: string): { problems: string[]; injected: 
 		{ name: 'clean.ts', source: 'import * as fs from "node:fs";\nconst a = { fs, n: process.pid };\nconsole.log(a, document.title, structuredClone(a));\n' },
 		// Never evaluated, so not reported (PR review on #89): type positions, `implements`, a
 		// bare `typeof`, and a JSDoc type.
-		{ name: 'clean-types.ts', source: 'type Alias = MissingType;\nlet v: AlsoMissing | undefined;\nclass C implements NotThere {}\ninterface I extends NotEither {}\nconsole.log(typeof missingGlobal, v, new C(), {} as I as Alias);\n' },
+		{ name: 'clean-types.ts', source: 'type Alias = MissingType;\nlet v: AlsoMissing | undefined;\nclass C implements NotThere {}\ninterface I extends NotEither {}\nconsole.log(typeof missingGlobal, typeof (missingParen), typeof ((missingTwice)), v, new C(), {} as I as Alias);\n' },
 		{ name: 'clean-jsdoc.js', source: '/** @type {MissingDocType} */\nconst x = 1;\nconsole.log(x);\n' },
 		// ...but these are, because they run.
 		{ name: 'class-extends.ts', source: 'class D extends MissingBase {}\nnew D();\n', code: 2304 },
 		{ name: 'typeof-member.ts', source: 'console.log(typeof missingRoot.member);\n', code: 2304 },
+		{ name: 'typeof-paren-member.ts', source: 'console.log(typeof (missingRootP.member));\n', code: 2304 },
 	];
 	const dir = path.join(repo, '.work', 'check-names-self-test');
 	const sources = new Map(SELF_TEST.map(t => [path.join(dir, t.name), t.source]));
