@@ -23492,6 +23492,31 @@
 				"file": "docs/security-reviews/20261208-agentic-runner-refresh.md",
 				"quote": "A Python equivalent needs a new pinned checker"
 			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "PR89-1",
+			"severity": "info",
+			"summary": "The name check reported names that are never evaluated (type positions, implements and interface extends, a bare typeof, JSDoc types), so the required gate would have rejected working code",
+			"component": "name check",
+			"owner": "agentic",
+			"status": "fixed",
+			"commit": "patch:21c44bbcf1132ae45bcfc1351daa1a6438b6e4f7",
+			"test": {
+				"file": "build/check-names.ts",
+				"name": "clean-types.ts"
+			}
+		},
+		{
+			"record": "20261208-agentic-runner-refresh.md",
+			"anchor": "PR89-2",
+			"severity": "low",
+			"summary": "The runner in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall check before its teardown",
+			"component": "agentic probe runner",
+			"owner": "agentic",
+			"status": "fixed-untested",
+			"commit": "patch:21c44bbcf1132ae45bcfc1351daa1a6438b6e4f7",
+			"gap": "Bounded as the harness tabExec is (review SQ-6); no test plants a FIFO in a tab."
 		}
 	]
 }

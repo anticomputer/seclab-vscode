@@ -15,14 +15,14 @@ agents. It is never an instruction to whoever reads it
 
 | Status | Critical | High | Medium | Low | Info | Total |
 |---|---|---|---|---|---|---|
-| fixed | 14 | 102 | 318 | 482 | 62 | 978 |
+| fixed | 14 | 102 | 318 | 482 | 63 | 979 |
 | fixed-before-landing | 2 | 8 | 3 | 9 | 1 | 23 |
-| fixed-untested | 0 | 5 | 68 | 216 | 88 | 377 |
+| fixed-untested | 0 | 5 | 68 | 217 | 88 | 378 |
 | accepted-residual | 0 | 2 | 13 | 76 | 29 | 120 |
 | deferred | 2 | 1 | 13 | 15 | 4 | 35 |
 | open | 0 | 1 | 9 | 12 | 8 | 30 |
 | false-positive | 0 | 0 | 0 | 1 | 33 | 34 |
-| **all** | 18 | 119 | 424 | 811 | 225 | 1597 |
+| **all** | 18 | 119 | 424 | 812 | 226 | 1599 |
 
 ## Baseline: open high and critical findings
 
@@ -114,6 +114,7 @@ Patch 0015 (the agent-host gate), the agentic spikes and test variants, the secu
 | [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-5** | low | fixed-untested | name check | A listing with no scripts in it checked nothing and passed | Shown by running the check on a listing of one non-script file, which now fails; no committed test runs it. |
 | [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-6** | low | fixed-untested | teardown regression test | The agentic-runner regression case profile was too long for a macOS socket path, so on macOS it failed at profile validation instead of exercising teardown | A test fix; ci-linux runs the case on Linux, where the path limit does not apply. |
 | [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **LNR-7** | low | fixed-untested | agentic probe runner | A teardown that threw was neither memoised nor counted as unclean | No test makes the shared teardown gate throw. |
+| [20261208-agentic-runner-refresh](20261208-agentic-runner-refresh.md) **PR89-2** | low | fixed-untested | agentic probe runner | The runner in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall check before its teardown | Bounded as the harness tabExec is (review SQ-6); no test plants a FIFO in a tab. |
 | [20261105-agents-in-tab-spike](20261105-agents-in-tab-spike.md) **6** | info | accepted-residual | fixture-safety lint opt-outs | Lint opt-outs in the spike harness (per-line pragmas plus allowlist entries) were accepted as justified | accepted by an agent: The reviewer judged each opt-out justified: per-line pragmas plus reviewed allowlist entries, with \`./seclab lint fixtures\` still covering the rest. |
 | [20261105-secure-agentic-experiences-design](20261105-secure-agentic-experiences-design.md) **17** | info | deferred | credential rewrite (patch 0020), openExternal rules | Provider-table keys need canonicalising and openExternal should be restricted to https public hosts | follow-up: increment 5 / patch 0020 (agentic), plan §4.2 step 1 and §5.2; fuzz with A1 and B1 |
 | [20261105-secure-agentic-experiences-design](20261105-secure-agentic-experiences-design.md) **DR-FACTS** | info | fixed-untested | design records (plan, research, ADR) | Nine factual errors in the plan, research and ADR (tool-set bound, host MCP configs, unregistered settings, channel list, debugEnv, null service, patch estimate, dangling links, an unverified citation) | documentation corrections; no check enforces that the plan and research stay consistent with upstream |
@@ -2816,6 +2817,8 @@ Every other commit the register cites is on main's history, or on the branch its
 | LNR-6 | low | fixed-untested | The agentic-runner regression case profile was too long for a macOS socket path, so on macOS it failed at profile validation instead of exercising teardown | A test fix; ci-linux runs the case on Linux, where the path limit does not apply. |
 | LNR-7 | low | fixed-untested | A teardown that threw was neither memoised nor counted as unclean | No test makes the shared teardown gate throw. |
 | LNR-8 | info | deferred | The name check covers TypeScript and JavaScript only; the local-only Python harnesses have no equivalent | follow-up: A Python checker would be a new dependency, which the project owner approves; deferred by the coordinator (2026-12-08). |
+| PR89-1 | info | fixed | The name check reported names that are never evaluated (type positions, implements and interface extends, a bare typeof, JSDoc types), so the required gate would have rejected working code | patch:21c44bbcf1132ae45bcfc1351daa1a6438b6e4f7 · `build/check-names.ts` "clean-types.ts" |
+| PR89-2 | low | fixed-untested | The runner in-tab exec was unbounded, so a tab that replaced its log with a FIFO could stall check before its teardown | Bounded as the harness tabExec is (review SQ-6); no test plants a FIFO in a tab. |
 
 ### Not from a review record (incidents, residuals recorded elsewhere)
 
