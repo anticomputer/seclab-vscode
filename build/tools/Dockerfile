@@ -5,7 +5,7 @@
 # apt: Debian's signed archive without version pins (recorded exception, EDR
 # 20261105-supply-chain-exceptions).
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS base
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 
 # ---- cosign (release binary; sigstore bundle verified by tool.sh with sigstore-python) ----------
@@ -24,7 +24,7 @@ RUN echo "$SHA256  /tmp/actionlint.tar.gz" | sha256sum -c - && tar -xzf /tmp/act
 ENTRYPOINT ["actionlint"]
 
 # ---- gitleaks (built from source; reproducible, binary sha256 pinned and attested in CI) -----------
-FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS gitleaks-build
+FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS gitleaks-build
 ARG GIT
 ARG TAG
 ARG COMMIT
@@ -54,7 +54,7 @@ RUN echo "$BIN_SHA256  /usr/bin/gitleaks" | sha256sum -c -
 ENTRYPOINT ["gitleaks"]
 
 # ---- lychee (built from source; Cargo.lock --locked, crates checksum-verified) ---------------------
-FROM rust:1.99.1-slim-trixie@sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7 AS lychee-build
+FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS lychee-build
 ARG GIT
 ARG TAG
 ARG COMMIT
