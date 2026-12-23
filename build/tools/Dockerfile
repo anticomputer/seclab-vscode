@@ -24,7 +24,7 @@ RUN echo "$SHA256  /tmp/actionlint.tar.gz" | sha256sum -c - && tar -xzf /tmp/act
 ENTRYPOINT ["actionlint"]
 
 # ---- gitleaks (built from source; reproducible, binary sha256 pinned and attested in CI) -----------
-FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS gitleaks-build
+FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS gitleaks-build
 ARG GIT
 ARG TAG
 ARG COMMIT
@@ -54,7 +54,7 @@ RUN echo "$BIN_SHA256  /usr/bin/gitleaks" | sha256sum -c -
 ENTRYPOINT ["gitleaks"]
 
 # ---- lychee (built from source; Cargo.lock --locked, crates checksum-verified) ---------------------
-FROM rust:1.99.1-slim-trixie@sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7 AS lychee-build
+FROM rust:1.100.0-slim-trixie@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67 AS lychee-build
 ARG GIT
 ARG TAG
 ARG COMMIT
